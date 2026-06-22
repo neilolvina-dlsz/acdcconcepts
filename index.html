@@ -1,0 +1,1888 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AC and DC Concepts - Grade 8 TLE</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- PPTX Gen JS Library for Client-Side Native PowerPoint Exports -->
+    <script src="https://cdn.jsdelivr.net/gh/gitbrent/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        sage: {
+                            50: '#f4f7f4',
+                            100: '#e3ece3',
+                            500: '#8eb38e',
+                            600: '#6c946c',
+                        },
+                        tealAccent: {
+                            500: '#3a817f',
+                            600: '#2c6361',
+                        },
+                        skyBlue: {
+                            100: '#e0f2fe',
+                            500: '#0ea5e9',
+                        },
+                        warmYellow: {
+                            500: '#f59e0b',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Montserrat', 'sans-serif'],
+                        title: ['Poppins', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .slide-transition {
+            transition: all 0.4s ease-in-out;
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        .hover-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 20px -8px rgba(0,0,0,0.1);
+        }
+
+        @media print {
+            body {
+                background: white !important;
+                color: black !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+            header, footer, .no-print, #export-modal {
+                display: none !important;
+            }
+            main {
+                padding: 0 !important;
+                margin: 0 !important;
+                display: block !important;
+            }
+            #presentation-frame {
+                border: none !important;
+                box-shadow: none !important;
+                max-width: 100% !important;
+                width: 100vw !important;
+                height: 100vh !important;
+                overflow: visible !important;
+                display: block !important;
+            }
+            .slide-content {
+                display: flex !important;
+                page-break-after: always !important;
+                break-after: page !important;
+                height: 100vh !important;
+                width: 100vw !important;
+                padding: 3rem !important;
+                box-sizing: border-box !important;
+                justify-content: space-between !important;
+                flex-direction: column !important;
+                background: white !important;
+            }
+            .quiz-choice-btn {
+                border: 1px solid #cbd5e1 !important;
+                background: white !important;
+                color: #1e293b !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-slate-100 text-slate-800 font-sans min-h-screen flex flex-col">
+
+    <div id="toast-notification" class="fixed bottom-6 right-6 bg-slate-900 text-white px-6 py-4 rounded-xl shadow-2xl flex items-center gap-3 transform translate-y-20 opacity-0 transition-all duration-300 z-50 pointer-events-none">
+        <span id="toast-icon" class="text-amber-400 text-lg"><i class="fa-solid fa-circle-info"></i></span>
+        <span id="toast-message" class="text-sm font-semibold">Message here...</span>
+    </div>
+
+    <!-- Top Navigation Header -->
+    <header class="bg-white border-b border-slate-200 px-6 py-4 flex flex-wrap justify-between items-center gap-4 z-10 sticky top-0 shadow-sm no-print">
+        <div class="flex items-center gap-3">
+            <div class="bg-sage-500 text-white w-10 h-10 rounded-xl flex items-center justify-center shadow-md">
+                <i class="fa-solid fa-bolt text-lg"></i>
+            </div>
+            <div>
+                <h1 class="font-title font-bold text-slate-800 text-base md:text-lg leading-tight">Grade 8 TLE: Electricity & Electronics</h1>
+                <p class="text-xs text-slate-500 font-medium font-semibold">Unit 2: Alternating Current vs. Direct Current</p>
+            </div>
+        </div>
+
+        <!-- Google Slides Export & Options -->
+        <div class="flex items-center gap-2 md:gap-3">
+            <button onclick="toggleExportModal(true)" class="bg-amber-500 hover:bg-amber-600 text-white px-5 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2 shadow-md transition">
+                <i class="fa-solid fa-file-export"></i>
+                <span>Export / Save to Slides</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Presentation Workspace -->
+    <main class="flex-grow flex flex-col justify-center items-center p-3 md:p-6">
+        
+        <!-- Interactive Presentation Frame (16:9 Aspect ratio preview) -->
+        <div id="presentation-frame" class="w-full max-w-6xl bg-white rounded-2xl shadow-xl border border-slate-200 overflow-hidden flex flex-col relative min-h-[550px] md:min-h-[700px] lg:min-h-[750px] transition-all">
+            
+            <!-- Slide Stage Area -->
+            <div class="flex-grow relative overflow-y-auto p-6 md:p-12 flex items-center justify-center">
+
+                <!-- SLIDE 1: TITLE SLIDE -->
+                <div id="slide-1" class="slide-content w-full h-full flex flex-col justify-between hidden">
+                    <div class="my-auto max-w-4xl space-y-6">
+                        <span class="inline-block bg-sage-100 text-sage-600 font-title font-bold text-sm md:text-base px-5 py-2 rounded-full tracking-wide">
+                            GRADE 8 TLE • ELECTRONICS SPECIALTY
+                        </span>
+                        <h2 class="font-title font-bold text-4xl md:text-6xl lg:text-7xl text-slate-800 leading-tight">
+                            Understanding <span class="text-tealAccent-500">Alternating Current</span> <br class="hidden md:inline">and <span class="text-sage-500">Direct Current</span>
+                        </h2>
+                        <p class="text-xl md:text-2xl lg:text-3xl text-slate-600 font-medium max-w-3xl leading-relaxed">
+                            How different electrical systems power our home appliances, mobile devices, and solar energy installations across the Philippines.
+                        </p>
+                    </div>
+
+                    <!-- Decorative Footnote and Icons -->
+                    <div class="pt-8 border-t border-slate-100 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 text-base text-slate-500">
+                        <div class="flex items-center gap-2">
+                            <span class="w-2.5 h-2.5 rounded-full bg-tealAccent-500 animate-pulse"></span>
+                            <span class="font-bold text-slate-600">Premium TLE Science Curriculum Guide</span>
+                        </div>
+                        <div class="flex gap-4 text-2xl">
+                            <i class="fa-solid fa-solar-panel text-amber-500" title="Solar Panel"></i>
+                            <i class="fa-solid fa-mobile-screen text-tealAccent-500" title="Cellphone"></i>
+                            <i class="fa-solid fa-tower-broadcast text-blue-500" title="Power Grid"></i>
+                            <i class="fa-solid fa-car-battery text-sage-500" title="Battery"></i>
+                            <i class="fa-solid fa-fan text-tealAccent-500 animate-spin" style="animation-duration: 4s" title="Electric Fan"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SLIDE 2: ESSENTIAL QUESTIONS -->
+                <div id="slide-2" class="slide-content w-full h-full flex flex-col justify-between hidden">
+                    <div>
+                        <span class="text-sm font-bold text-tealAccent-500 uppercase tracking-widest block mb-1">Our Learning Goals</span>
+                        <h3 class="font-title font-bold text-3xl md:text-5xl text-slate-800 mb-4">Essential Questions</h3>
+                        <p class="text-slate-600 mb-8 max-w-3xl text-base md:text-lg lg:text-xl leading-relaxed">
+                            Before diving into the core electronics concepts, keep these key questions in mind. By the end of this lesson, you will understand how electricity is distributed, stored, and safely utilized in Philippine households.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 my-auto">
+                        <!-- Card 1 -->
+                        <div class="bg-slate-50 p-6 rounded-xl border border-slate-100 flex gap-4 hover-card transition-all">
+                            <div class="bg-tealAccent-500 text-white w-12 h-12 rounded-lg flex items-center justify-center font-bold font-title flex-shrink-0 shadow-sm text-xl">1</div>
+                            <div>
+                                <h4 class="font-bold text-slate-800 text-lg md:text-xl mb-1">What is Alternating Current?</h4>
+                                <p class="text-sm text-slate-500 leading-normal">Learn how high-voltage power moves back and forth through electrical transmission networks.</p>
+                            </div>
+                        </div>
+                        <!-- Card 2 -->
+                        <div class="bg-slate-50 p-6 rounded-xl border border-slate-100 flex gap-4 hover-card transition-all">
+                            <div class="bg-sage-500 text-white w-12 h-12 rounded-lg flex items-center justify-center font-bold font-title flex-shrink-0 shadow-sm text-xl">2</div>
+                            <div>
+                                <h4 class="font-bold text-slate-800 text-lg md:text-xl mb-1">What is Direct Current?</h4>
+                                <p class="text-sm text-slate-500 leading-normal">Explore how battery-operated gadgets rely on electricity flowing in a single, stable direction.</p>
+                            </div>
+                        </div>
+                        <!-- Card 3 -->
+                        <div class="bg-slate-50 p-6 rounded-xl border border-slate-100 flex gap-4 hover-card transition-all">
+                            <div class="bg-sky-500 text-white w-12 h-12 rounded-lg flex items-center justify-center font-bold font-title flex-shrink-0 shadow-sm text-xl">3</div>
+                            <div>
+                                <h4 class="font-bold text-slate-800 text-lg md:text-xl mb-1">Why do we use both systems?</h4>
+                                <p class="text-sm text-slate-500 leading-normal">Discover how standard wall adapters act as electrical translators between AC grids and DC gadgets.</p>
+                            </div>
+                        </div>
+                        <!-- Card 4 -->
+                        <div class="bg-slate-50 p-6 rounded-xl border border-slate-100 flex gap-4 hover-card transition-all">
+                            <div class="bg-slate-800 text-white w-12 h-12 rounded-lg flex items-center justify-center font-bold font-title flex-shrink-0 shadow-sm text-xl">4</div>
+                            <div>
+                                <h4 class="font-bold text-slate-800 text-lg md:text-xl mb-1">Where do we see them daily?</h4>
+                                <p class="text-sm text-slate-500 leading-normal">Identify which home devices plug directly into sockets and which require battery chargers.</p>
+                            </div>
+                        </div>
+                        <!-- Card 5 -->
+                        <div class="bg-amber-50 p-6 rounded-xl border border-amber-100 flex gap-4 hover-card transition-all">
+                            <div class="bg-amber-500 text-white w-12 h-12 rounded-lg flex items-center justify-center font-bold font-title flex-shrink-0 shadow-sm text-xl">5</div>
+                            <div>
+                                <h4 class="font-bold text-slate-800 text-lg md:text-xl mb-1">Why is this vital in emergencies?</h4>
+                                <p class="text-sm text-slate-500 leading-normal font-medium">Understand how keeping power banks and solar systems ready saves lives during typhoon blackouts.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="text-sm text-slate-400 mt-6 pt-4 border-t border-slate-100">Grade 8 TLE-Electronics • Curriculum Overview</div>
+                </div>
+
+                <!-- SLIDE 3: THE WAR OF CURRENTS -->
+                <div id="slide-3" class="slide-content w-full h-full flex flex-col justify-between hidden">
+                    <div>
+                        <span class="text-sm font-bold text-tealAccent-500 uppercase tracking-widest block mb-1">History of Electricity</span>
+                        <h3 class="font-title font-bold text-3xl md:text-5xl text-slate-800 mb-4">The War of Currents</h3>
+                    </div>
+
+                    <div class="my-auto space-y-6">
+                        <p class="text-slate-600 text-lg md:text-xl lg:text-2xl leading-relaxed">
+                            In the late 19th century, two brilliant inventors fought a historic battle over which system would power the world. This rivalry between Edison and Tesla determined the layout of modern cities and power plants.
+                        </p>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                            <!-- Edison's Side -->
+                            <div class="bg-amber-50/50 border border-amber-100 rounded-xl p-8 hover-card transition-all">
+                                <div class="flex items-center gap-4 mb-4">
+                                    <div class="w-14 h-14 bg-amber-500 text-white rounded-lg flex items-center justify-center text-3xl shadow-sm">
+                                        <i class="fa-solid fa-lightbulb"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-slate-800 text-lg md:text-xl">Thomas Edison</h4>
+                                        <p class="text-xs text-amber-600 font-bold uppercase tracking-wider">Champion of Direct Current (DC)</p>
+                                    </div>
+                                </div>
+                                <p class="text-sm md:text-base lg:text-lg text-slate-600 leading-relaxed">
+                                    Edison wanted to run power lines using Direct Current (DC). While DC was safe and highly reliable for low-voltage lighting, it had a major weakness: it could not travel long distances. Because voltage dropped rapidly over just a single mile, early cities would have needed thousands of noisy, smoking coal-fired generator plants on every neighborhood block.
+                                </p>
+                            </div>
+
+                            <!-- Tesla's Side -->
+                            <div class="bg-teal-50/50 border border-teal-100 rounded-xl p-8 hover-card transition-all">
+                                <div class="flex items-center gap-4 mb-4">
+                                    <div class="w-14 h-14 bg-tealAccent-500 text-white rounded-lg flex items-center justify-center text-3xl shadow-sm">
+                                        <i class="fa-solid fa-bolt"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-slate-800 text-lg md:text-xl">Nikola Tesla</h4>
+                                        <p class="text-xs text-tealAccent-500 font-bold uppercase tracking-wider">Champion of Alternating Current (AC)</p>
+                                    </div>
+                                </div>
+                                <p class="text-sm md:text-base lg:text-lg text-slate-600 leading-relaxed">
+                                    Tesla proved that Alternating Current (AC) was vastly superior for public grids. Since AC changes direction, its voltage can be easily stepped up to extreme levels using a transformer, allowing power to travel hundreds of kilometers through thin lines without losing power. Once it reaches neighborhoods, it is stepped down to safe residential voltage.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="bg-slate-50 p-5 rounded-xl border border-slate-100 text-sm md:text-base lg:text-lg text-slate-600 flex items-center gap-4">
+                            <i class="fa-solid fa-circle-check text-emerald-500 text-2xl flex-shrink-0"></i>
+                            <span><strong>The Outcome:</strong> Tesla's AC standard won for commercial transmission. This enables remote hydropower plants in Mindanao and geothermal plants in Leyte to light up distant cities easily.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SLIDE 4: HISTORICAL TIMELINE -->
+                <div id="slide-4" class="slide-content w-full h-full flex flex-col justify-between hidden">
+                    <div>
+                        <span class="text-sm font-bold text-tealAccent-500 uppercase tracking-widest block mb-1">Development Milestones</span>
+                        <h3 class="font-title font-bold text-3xl md:text-5xl text-slate-800 mb-4">Milestones in the Electrical Age</h3>
+                    </div>
+
+                    <!-- Horizontal Timeline Graphic -->
+                    <div class="my-auto space-y-6">
+                        <p class="text-slate-600 text-lg md:text-xl lg:text-2xl leading-relaxed">
+                            How our electrical standard went from competing prototypes in laboratory workshops to a beautifully unified global standard.
+                        </p>
+
+                        <div class="relative py-4">
+                            <!-- Timeline Connector Line -->
+                            <div class="absolute top-1/2 left-0 right-0 h-1 bg-slate-200 -translate-y-1/2 hidden md:block"></div>
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 relative z-10">
+                                <!-- 1880s -->
+                                <div class="bg-white md:bg-transparent p-6 md:p-0 rounded-xl border border-slate-100 md:border-none flex flex-col items-center text-center">
+                                    <div class="w-16 h-16 bg-amber-500 text-white rounded-full flex items-center justify-center font-bold text-base shadow-md mb-3 border-4 border-white">1880s</div>
+                                    <h4 class="font-bold text-slate-800 text-lg md:text-xl">War of the Currents</h4>
+                                    <p class="text-sm md:text-base text-slate-500 mt-2 max-w-[220px] leading-relaxed">
+                                        Edison and Tesla clashed fiercely over which type of current would serve as the universal standard for lighting up cities.
+                                    </p>
+                                </div>
+                                <!-- 1893 -->
+                                <div class="bg-white md:bg-transparent p-6 md:p-0 rounded-xl border border-slate-100 md:border-none flex flex-col items-center text-center">
+                                    <div class="w-16 h-16 bg-tealAccent-500 text-white rounded-full flex items-center justify-center font-bold text-base shadow-md mb-3 border-4 border-white">1893</div>
+                                    <h4 class="font-bold text-slate-800 text-lg md:text-xl">Chicago World's Fair</h4>
+                                    <p class="text-sm md:text-base text-slate-500 mt-2 max-w-[220px] leading-relaxed">
+                                        Tesla successfully demonstrated AC's safety and power potential by lighting up the massive World's Fair expo with a clean grid.
+                                    </p>
+                                </div>
+                                <!-- 1900s -->
+                                <div class="bg-white md:bg-transparent p-6 md:p-0 rounded-xl border border-slate-100 md:border-none flex flex-col items-center text-center">
+                                    <div class="w-16 h-16 bg-sage-500 text-white rounded-full flex items-center justify-center font-bold text-base shadow-md mb-3 border-4 border-white">1900s</div>
+                                    <h4 class="font-bold text-slate-800 text-lg md:text-xl">Global Expansion</h4>
+                                    <p class="text-sm md:text-base text-slate-500 mt-2 max-w-[220px] leading-relaxed">
+                                        Nations established regional electrical standards. Power poles spread quickly, connecting houses with high-voltage power lines.
+                                    </p>
+                                </div>
+                                <!-- Today -->
+                                <div class="bg-white md:bg-transparent p-6 md:p-0 rounded-xl border border-slate-100 md:border-none flex flex-col items-center text-center">
+                                    <div class="w-16 h-16 bg-slate-800 text-white rounded-full flex items-center justify-center font-bold text-base shadow-md mb-3 border-4 border-white">Today</div>
+                                    <h4 class="font-bold text-slate-800 text-lg md:text-xl">Modern Harmony</h4>
+                                    <p class="text-sm md:text-base text-slate-500 mt-2 max-w-[220px] leading-relaxed">
+                                        AC and DC run in perfect unison. Massive AC power grids transport power to outlets, where adapters convert it to DC for consumer devices.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SLIDE 5: WHAT IS ALTERNATING CURRENT? -->
+                <div id="slide-5" class="slide-content w-full h-full flex flex-col justify-between hidden">
+                    <div>
+                        <span class="text-sm font-bold text-tealAccent-500 uppercase tracking-widest block mb-1">Deep Dive</span>
+                        <h3 class="font-title font-bold text-3xl md:text-5xl text-slate-800 mb-4">What is Alternating Current (AC)?</h3>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 my-auto">
+                        <div class="space-y-4">
+                            <h4 class="font-bold text-slate-800 text-xl md:text-2xl border-b border-slate-100 pb-2 flex items-center gap-2">
+                                <span class="w-3.5 h-3.5 bg-tealAccent-500 rounded-full"></span> The Core Principles of AC
+                            </h4>
+                            <p class="text-slate-600 text-lg md:text-xl lg:text-2xl leading-relaxed">
+                                Alternating Current (AC) is electrical energy that behaves like waves in the ocean. Rather than traveling in a straight line, the electrical charges (electrons) constantly reverse their direction, moving backward and forward in rapid cycles.
+                            </p>
+                            <p class="text-slate-600 text-lg md:text-xl lg:text-2xl leading-relaxed font-medium">
+                                In the Philippines, the Standard Utility Grid (supplied by Meralco and other provincial cooperatives) is configured to:
+                            </p>
+                            
+                            <div class="grid grid-cols-2 gap-4 pt-2">
+                                <div class="bg-slate-50 border border-slate-100 p-5 rounded-lg text-center shadow-sm">
+                                    <span class="block font-bold text-tealAccent-500 text-3xl md:text-4xl">220V</span>
+                                    <span class="text-xs md:text-sm text-slate-500 font-bold uppercase">Voltage Rating</span>
+                                </div>
+                                <div class="bg-slate-50 border border-slate-100 p-5 rounded-lg text-center shadow-sm">
+                                    <span class="block font-bold text-tealAccent-500 text-3xl md:text-4xl">60 Hz</span>
+                                    <span class="text-xs md:text-sm text-slate-500 font-bold uppercase">Frequency (60 cycles/sec)</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- AC Visualization & Waveform info -->
+                        <div class="bg-slate-50 rounded-xl p-6 border border-slate-100 flex flex-col justify-between">
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="text-xs md:text-sm font-semibold uppercase tracking-wider text-tealAccent-500">AC Sine Wave Diagram</span>
+                                <i class="fa-solid fa-wave-square text-tealAccent-500 text-xl"></i>
+                            </div>
+
+                            <!-- Vector Graph of a Sine Wave -->
+                            <div class="h-40 bg-white rounded-lg border border-slate-200 flex items-center justify-center relative overflow-hidden p-2">
+                                <svg class="w-full h-full" viewBox="0 0 100 40" preserveAspectRatio="none">
+                                    <!-- Baseline -->
+                                    <line x1="0" y1="20" x2="100" y2="20" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="2,2"/>
+                                    <!-- Sine Wave -->
+                                    <path d="M 0 20 Q 12.5 5, 25 20 T 50 20 T 75 20 T 100 20" fill="none" stroke="#3a817f" stroke-width="2.5" stroke-linecap="round"/>
+                                </svg>
+                                <!-- Labels -->
+                                <span class="absolute top-2 left-3 text-xs font-bold text-emerald-500">+ Positive Peak</span>
+                                <span class="absolute bottom-2 left-3 text-xs font-bold text-rose-500">- Negative Peak</span>
+                            </div>
+
+                            <div class="mt-4 space-y-2">
+                                <h5 class="font-bold text-slate-800 text-base md:text-lg">Why is AC perfect for heavy house appliances?</h5>
+                                <p class="text-sm md:text-base text-slate-500 leading-relaxed">
+                                    Because heavy motors (like the compressors inside your refrigerator and air conditioner, or the heavy coils inside your electric rice cooker) need high-voltage power to kickstart their physical operation. AC provides this powerful muscle with high efficiency.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SLIDE 6: WHAT IS DIRECT CURRENT? -->
+                <div id="slide-6" class="slide-content w-full h-full flex flex-col justify-between hidden">
+                    <div>
+                        <span class="text-sm font-bold text-sage-500 uppercase tracking-widest block mb-1">Deep Dive</span>
+                        <h3 class="font-title font-bold text-3xl md:text-5xl text-slate-800 mb-4">What is Direct Current (DC)?</h3>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 my-auto">
+                        <!-- Left Info Column -->
+                        <div class="space-y-4">
+                            <h4 class="font-bold text-slate-800 text-xl md:text-2xl border-b border-slate-100 pb-2 flex items-center gap-2">
+                                <span class="w-3.5 h-3.5 bg-sage-500 rounded-full"></span> The Core Principles of DC
+                            </h4>
+                            <p class="text-slate-600 text-lg md:text-xl lg:text-2xl leading-relaxed">
+                                Direct Current (DC) behaves like a steady river, flowing in exactly <strong>one constant direction</strong>. Instead of alternating back and forth, the electrical charges travel from the negative terminal to the positive terminal along a perfectly stable path.
+                            </p>
+                            <p class="text-slate-600 text-lg md:text-xl lg:text-2xl leading-relaxed">
+                                This smooth, low-voltage current is absolutely critical for digital computers, smartphone screens, and microchips. If you put high-voltage AC directly into a digital chip, the wild fluctuations would instantly burn up its microscopic circuits.
+                            </p>
+                            
+                            <div class="bg-slate-50 p-5 rounded-xl border border-slate-100 flex items-center gap-4">
+                                <i class="fa-solid fa-battery-full text-sage-500 text-3xl flex-shrink-0 animate-pulse"></i>
+                                <span class="text-sm text-slate-600 font-medium leading-relaxed"><strong>Note:</strong> Since chemical cells, lithium-ion phone batteries, and dry batteries can only hold a charge in a static state, energy storage systems are always based entirely on DC.</span>
+                            </div>
+                        </div>
+
+                        <!-- Right Graphic Column -->
+                        <div class="bg-slate-50 rounded-xl p-6 border border-slate-100 flex flex-col justify-between">
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="text-xs md:text-sm font-semibold uppercase tracking-wider text-sage-600">DC Flatline Diagram</span>
+                                <i class="fa-solid fa-arrow-right-long text-sage-500 text-xl"></i>
+                            </div>
+
+                            <!-- Vector Graph of a Flatline Wave -->
+                            <div class="h-40 bg-white rounded-lg border border-slate-200 flex items-center justify-center relative overflow-hidden p-2">
+                                <svg class="w-full h-full" viewBox="0 0 100 40" preserveAspectRatio="none">
+                                    <!-- Baseline -->
+                                    <line x1="0" y1="20" x2="100" y2="20" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="2,2"/>
+                                    <!-- Flatline -->
+                                    <line x1="0" y1="10" x2="100" y2="10" stroke="#8eb38e" stroke-width="3" stroke-linecap="round"/>
+                                </svg>
+                                <!-- Label -->
+                                <span class="absolute top-1/2 left-3 -translate-y-1/2 text-xs font-bold text-slate-400">0V Reference Line</span>
+                                <span class="absolute top-1 left-3 text-xs font-bold text-sage-600">+ Constant DC Voltage (e.g. 5V)</span>
+                            </div>
+
+                            <div class="mt-4 space-y-2">
+                                <h5 class="font-bold text-slate-800 text-base md:text-lg">Why is DC standard for consumer devices?</h5>
+                                <p class="text-sm md:text-base text-slate-500 leading-relaxed">
+                                    Computers and microprocessors need an incredibly stable reference point to process data securely. A flat, steady line of DC voltage ensures that information (binary ones and zeros) can be measured and calculated inside memory cards without static interference.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SLIDE 7: AC VERSUS DC COMPARISON -->
+                <div id="slide-7" class="slide-content w-full h-full flex flex-col justify-between hidden">
+                    <div>
+                        <span class="text-sm font-bold text-tealAccent-500 uppercase tracking-widest block mb-1">Comparison Guide</span>
+                        <h3 class="font-title font-bold text-3xl md:text-5xl text-slate-800 mb-4">Direct Side-by-Side Comparison</h3>
+                    </div>
+
+                    <div class="my-auto grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <!-- AC Card -->
+                        <div class="bg-white rounded-xl border-l-8 border-tealAccent-500 p-6 shadow-sm border border-slate-200 space-y-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 bg-tealAccent-500 text-white rounded-full flex items-center justify-center font-bold text-base shadow-sm">AC</div>
+                                <h4 class="font-bold text-slate-800 text-xl md:text-2xl">Alternating Current</h4>
+                            </div>
+                            <ul class="space-y-4 text-base md:text-lg text-slate-600">
+                                <li class="flex items-start gap-3">
+                                    <i class="fa-solid fa-arrows-left-right text-tealAccent-500 mt-1 flex-shrink-0 text-xl"></i>
+                                    <span><strong>Flow Direction:</strong> Reverses cycle direction constantly (moves back and forth).</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <i class="fa-solid fa-route text-tealAccent-500 mt-1 flex-shrink-0 text-xl"></i>
+                                    <span><strong>Distance Capacity:</strong> Can travel massive distances over wires with almost zero line loss.</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <i class="fa-solid fa-plug text-tealAccent-500 mt-1 flex-shrink-0 text-xl"></i>
+                                    <span><strong>Common Source:</strong> Grid distribution and gasoline generator outlets.</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <i class="fa-solid fa-ban text-rose-500 mt-1 flex-shrink-0 text-xl"></i>
+                                    <span><strong>Storage:</strong> Cannot be saved inside portable power cells or batteries directly.</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- DC Card -->
+                        <div class="bg-white rounded-xl border-l-8 border-sage-500 p-6 shadow-sm border border-slate-200 space-y-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 bg-sage-500 text-white rounded-full flex items-center justify-center font-bold text-base shadow-sm">DC</div>
+                                <h4 class="font-bold text-slate-800 text-xl md:text-2xl">Direct Current</h4>
+                            </div>
+                            <ul class="space-y-4 text-base md:text-lg text-slate-600">
+                                <li class="flex items-start gap-3">
+                                    <i class="fa-solid fa-arrow-right-long text-sage-500 mt-1 flex-shrink-0 text-xl"></i>
+                                    <span><strong>Flow Direction:</strong> Remains constant along a single, steady unidirectional lane.</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <i class="fa-solid fa-circle-xmark text-slate-400 mt-1 flex-shrink-0 text-xl"></i>
+                                    <span><strong>Distance Capacity:</strong> Loses energy as heat rapidly over long paths (short distance only).</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <i class="fa-solid fa-battery-three-quarters text-sage-500 mt-1 flex-shrink-0 text-xl"></i>
+                                    <span><strong>Common Source:</strong> Lithium batteries, disposable cells, and solar cells.</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <i class="fa-solid fa-check text-emerald-500 mt-1 flex-shrink-0 text-xl"></i>
+                                    <span><strong>Storage:</strong> Can be easily stored in rechargeable power cells for remote backup use.</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SLIDE 8: WHY DO WE NEED BOTH? -->
+                <div id="slide-8" class="slide-content w-full h-full flex flex-col justify-between hidden">
+                    <div>
+                        <span class="text-sm font-bold text-tealAccent-500 uppercase tracking-widest block mb-1">Everyday Engineering</span>
+                        <h3 class="font-title font-bold text-3xl md:text-5xl text-slate-800 mb-4">Why Do We Need Both Systems?</h3>
+                    </div>
+
+                    <div class="my-auto space-y-6">
+                        <p class="text-slate-600 text-lg md:text-xl lg:text-2xl leading-relaxed">
+                            No electrical standard is "better" than the other. They are built for completely different roles. Think of Alternating Current as a heavy cargo container ship that transports vast quantities of fuel long distances, and Direct Current as a small fuel line feeding a high-performance motorcycle engine.
+                        </p>
+
+                        <!-- Flow Infographic block -->
+                        <div class="bg-slate-50 border border-slate-100 rounded-xl p-8">
+                            <h4 class="font-bold text-slate-800 text-center text-lg md:text-xl mb-8">The Journey of Powering a Smartphone</h4>
+                            
+                            <div class="flex flex-col md:flex-row items-center justify-between gap-8 relative">
+                                <!-- Connection Arrows on Desktop -->
+                                <div class="hidden md:block absolute top-[28%] left-[25%] right-[25%] h-1 bg-slate-200 -z-0"></div>
+
+                                <!-- Step 1 -->
+                                <div class="flex flex-col items-center text-center max-w-[240px] relative z-10 bg-slate-50 px-2">
+                                    <div class="w-16 h-16 rounded-full bg-tealAccent-500 text-white flex items-center justify-center text-3xl shadow-md mb-2">
+                                        <i class="fa-solid fa-plug"></i>
+                                    </div>
+                                    <span class="font-bold text-base text-slate-800 block">Step 1: The Wall Socket</span>
+                                    <span class="text-[11px] text-tealAccent-500 font-semibold uppercase font-bold">220V Alternating Current</span>
+                                    <p class="text-sm text-slate-500 mt-2 leading-relaxed">AC brings raw power from distant generating plants to your home outlet safely.</p>
+                                </div>
+
+                                <!-- Step 2 -->
+                                <div class="flex flex-col items-center text-center max-w-[240px] relative z-10 bg-slate-50 px-2">
+                                    <div class="w-16 h-16 rounded-full bg-amber-500 text-white flex items-center justify-center text-3xl shadow-md mb-2">
+                                        <i class="fa-solid fa-bolt-lightning"></i>
+                                    </div>
+                                    <span class="font-bold text-base text-slate-800 block">Step 2: The Adapter Brick</span>
+                                    <span class="text-[11px] text-amber-600 font-semibold uppercase font-bold">Voltage Rectification</span>
+                                    <p class="text-sm text-slate-500 mt-2 leading-relaxed">The charger brick steps down the high voltage and converts (rectifies) the wavy AC into flat DC.</p>
+                                </div>
+
+                                <!-- Step 3 -->
+                                <div class="flex flex-col items-center text-center max-w-[240px] relative z-10 bg-slate-50 px-2">
+                                    <div class="w-16 h-16 rounded-full bg-sage-500 text-white flex items-center justify-center text-3xl shadow-md mb-2">
+                                        <i class="fa-solid fa-mobile-screen"></i>
+                                    </div>
+                                    <span class="font-bold text-base text-slate-800 block">Step 3: The Phone Battery</span>
+                                    <span class="text-[11px] text-sage-600 font-semibold uppercase font-bold">5V Direct Current</span>
+                                    <p class="text-sm text-slate-500 mt-2 leading-relaxed font-semibold">Safe, stable low-voltage DC enters the phone battery cell, replenishing stored energy smoothly.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SLIDE 9: AC AND DC IN THE PHILIPPINES -->
+                <div id="slide-9" class="slide-content w-full h-full flex flex-col justify-between hidden">
+                    <div>
+                        <span class="text-sm font-bold text-tealAccent-500 uppercase tracking-widest block mb-1">Local Application</span>
+                        <h3 class="font-title font-bold text-3xl md:text-5xl text-slate-800 mb-4">Everyday Examples in Filipino Homes</h3>
+                    </div>
+
+                    <div class="my-auto space-y-6">
+                        <p class="text-slate-600 text-lg md:text-xl lg:text-2xl leading-relaxed">
+                            Let us look around a typical house in the Philippines. Almost every device we use on a daily basis depends heavily on either Alternating Current or Direct Current, and occasionally both!
+                        </p>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                            <!-- AC Section -->
+                            <div class="bg-slate-50 rounded-xl p-6 border border-slate-200 shadow-sm">
+                                <h4 class="font-bold text-slate-800 text-lg md:text-xl border-b border-slate-200 pb-2 mb-3 flex items-center gap-2">
+                                    <i class="fa-solid fa-bolt text-tealAccent-500 text-xl"></i> AC Powered (Plugs into wall sockets)
+                                </h4>
+                                <p class="text-sm text-slate-500 leading-relaxed mb-4">
+                                    These large appliances operate by directly tapping into your home's 220V alternating outlet. They rely on high current and heavy electric motors to function properly.
+                                </p>
+                                <ul class="space-y-2 text-base md:text-lg text-slate-700">
+                                    <li class="flex items-center gap-2"><i class="fa-solid fa-fan text-tealAccent-500"></i> Electric Stand Fans</li>
+                                    <li class="flex items-center gap-2"><i class="fa-solid fa-snowflake text-tealAccent-500"></i> Refrigerator / Inverter Aircon Units</li>
+                                    <li class="flex items-center gap-2"><i class="fa-solid fa-kitchen-set text-tealAccent-500"></i> Electric Rice Cookers &amp; Microwaves</li>
+                                    <li class="flex items-center gap-2"><i class="fa-solid fa-tv text-tealAccent-500"></i> Living Room Television Sets</li>
+                                </ul>
+                            </div>
+
+                            <!-- DC Section -->
+                            <div class="bg-slate-50 rounded-xl p-6 border border-slate-200 shadow-sm">
+                                <h4 class="font-bold text-slate-800 text-lg md:text-xl border-b border-slate-200 pb-2 mb-3 flex items-center gap-2">
+                                    <i class="fa-solid fa-battery-half text-sage-500 text-xl"></i> DC Powered (Uses batteries &amp; adapters)
+                                </h4>
+                                <p class="text-sm text-slate-500 leading-relaxed mb-4">
+                                    These devices use low voltage and are usually portable. They either use external adapters or have internal lithium cells to store electricity safely.
+                                </p>
+                                <ul class="space-y-2 text-base md:text-lg text-slate-700">
+                                    <li class="flex items-center gap-2"><i class="fa-solid fa-mobile-screen text-sage-500"></i> Mobile Phones &amp; Tablet Screens</li>
+                                    <li class="flex items-center gap-2"><i class="fa-solid fa-laptop text-sage-500"></i> Portable Laptops &amp; USB Power Banks</li>
+                                    <li class="flex items-center gap-2"><i class="fa-solid fa-lightbulb text-sage-500"></i> Emergency Lanterns &amp; Rechargeable Fans</li>
+                                    <li class="flex items-center gap-2"><i class="fa-solid fa-sun text-sage-500"></i> Backyard Solar Pathway Lights</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SLIDE 10: SOLAR ENERGY IN THE PHILIPPINES -->
+                <div id="slide-10" class="slide-content w-full h-full flex flex-col justify-between hidden">
+                    <div>
+                        <span class="text-sm font-bold text-tealAccent-500 uppercase tracking-widest block mb-1">Sustainable Technology</span>
+                        <h3 class="font-title font-bold text-3xl md:text-5xl text-slate-800 mb-4">Solar Power: DC to AC Transition</h3>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 my-auto">
+                        <div class="space-y-4">
+                            <h4 class="font-bold text-slate-800 text-xl md:text-2xl border-b border-slate-100 pb-2">Harnessing Solar Energy</h4>
+                            <p class="text-slate-600 text-lg md:text-xl lg:text-2xl leading-relaxed">
+                                In off-grid provinces and remote barangays across the Philippines, solar energy has become a lifesaver. However, solar panels generate electricity in a different format than what home appliances require.
+                            </p>
+                            <p class="text-slate-600 text-lg md:text-xl lg:text-2xl leading-relaxed">
+                                When sunlight strikes the silicon surfaces of photovoltaic cells on a rooftop solar panel, the raw electricity generated is <strong>Direct Current (DC)</strong>. To convert this power so you can safely run a standard AC stand fan or television, you must wire the system through an electronic box called a <strong>Power Inverter</strong>.
+                            </p>
+                        </div>
+
+                        <!-- Graphic showing transition -->
+                        <div class="bg-emerald-50/50 rounded-xl p-6 border border-emerald-100 flex flex-col justify-between">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-xs md:text-sm font-semibold uppercase tracking-wider text-emerald-700">The Inverter Conversion Process</span>
+                                <i class="fa-solid fa-circle-nodes text-emerald-600 text-xl"></i>
+                            </div>
+
+                            <div class="space-y-4 my-auto">
+                                <div class="bg-white p-4 rounded-lg border border-slate-100 flex items-center justify-between shadow-sm">
+                                    <div class="flex items-center gap-3">
+                                        <i class="fa-solid fa-solar-panel text-amber-500 text-xl"></i>
+                                        <span class="text-sm md:text-base font-bold text-slate-800">1. Solar Panel Generation</span>
+                                    </div>
+                                    <span class="text-[11px] bg-slate-100 text-slate-700 px-3 py-1.5 rounded font-bold uppercase">DC Power</span>
+                                </div>
+
+                                <div class="text-center text-slate-400 py-1">
+                                    <i class="fa-solid fa-angles-down text-2xl animate-bounce"></i>
+                                </div>
+
+                                <div class="bg-white p-4 rounded-lg border border-teal-100 flex items-center justify-between shadow-sm">
+                                    <div class="flex items-center gap-3">
+                                        <i class="fa-solid fa-arrow-rotate-left text-tealAccent-500 text-xl"></i>
+                                        <span class="text-sm md:text-base font-bold text-slate-800">2. Solar Inverter Processing</span>
+                                    </div>
+                                    <span class="text-[11px] bg-emerald-500 text-white px-3 py-1.5 rounded font-bold uppercase">Converts to AC</span>
+                                </div>
+
+                                <div class="text-center text-slate-400 py-1">
+                                    <i class="fa-solid fa-angles-down text-2xl animate-bounce"></i>
+                                </div>
+
+                                <div class="bg-white p-4 rounded-lg border border-slate-100 flex items-center justify-between shadow-sm">
+                                    <div class="flex items-center gap-3">
+                                        <i class="fa-solid fa-house-laptop text-slate-800 text-xl"></i>
+                                        <span class="text-sm md:text-base font-bold text-slate-800">3. Household Outlets &amp; Fans</span>
+                                    </div>
+                                    <span class="text-[11px] bg-slate-100 text-slate-700 px-3 py-1.5 rounded font-bold uppercase">220V AC Power</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SLIDE 11: BROWNOUTS AND EMERGENCY POWER -->
+                <div id="slide-11" class="slide-content w-full h-full flex flex-col justify-between hidden">
+                    <div>
+                        <span class="text-sm font-bold text-tealAccent-500 uppercase tracking-widest block mb-1">Disaster Safety</span>
+                        <h3 class="font-title font-bold text-3xl md:text-5xl text-slate-800 mb-4">Typhoon Blackouts &amp; Disaster Prep</h3>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 my-auto">
+                        <div class="space-y-4">
+                            <h4 class="font-bold text-slate-800 text-xl md:text-2xl border-b border-slate-100 pb-2">Keeping the Lights On during Storms</h4>
+                            <p class="text-slate-600 text-lg md:text-xl lg:text-2xl leading-relaxed">
+                                Because the Philippines experiences multiple heavy typhoons every year, power grids are regularly shut down by electric cooperatives for safety. During long outages (brownouts), knowing how AC and DC power work is incredibly useful.
+                            </p>
+                            <p class="text-slate-600 text-lg md:text-xl lg:text-2xl leading-relaxed">
+                                To prepare properly, households rely on a mix of portable DC batteries to power communication channels and local AC generator systems for running basic household cooling.
+                            </p>
+                        </div>
+
+                        <!-- Grid Cards -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div class="bg-slate-50 p-5 rounded-xl border border-slate-200">
+                                <div class="flex items-center gap-2 mb-2 text-tealAccent-500">
+                                    <i class="fa-solid fa-gears text-xl"></i>
+                                    <h5 class="font-bold text-slate-800 text-base md:text-lg">AC Generators</h5>
+                                </div>
+                                <p class="text-sm text-slate-500 leading-relaxed">
+                                    Fuel-powered motors run localized alternators to produce clean AC power. These are used to backup heavy items like fans or refrigerators.
+                                </p>
+                            </div>
+
+                            <div class="bg-slate-50 p-5 rounded-xl border border-slate-200">
+                                <div class="flex items-center gap-2 mb-2 text-sage-500">
+                                    <i class="fa-solid fa-battery-full text-xl"></i>
+                                    <h5 class="font-bold text-slate-800 text-base md:text-lg">Power Banks (DC)</h5>
+                                </div>
+                                <p class="text-sm text-slate-500 leading-relaxed">
+                                    Rechargeable chemical reservoirs that hold safe DC power, ready to charge mobile phone devices through a standard USB link.
+                                </p>
+                            </div>
+
+                            <div class="bg-slate-50 p-5 rounded-xl border border-slate-200">
+                                <div class="flex items-center gap-2 mb-2 text-warmYellow-500">
+                                    <i class="fa-solid fa-sun text-xl"></i>
+                                    <h5 class="font-bold text-slate-800 text-base md:text-lg">Solar LED Lamps</h5>
+                                </div>
+                                <p class="text-sm text-slate-500 leading-relaxed">
+                                    These store energy as DC during the day, so they can keep emergency lights running through the night without relying on the public grid.
+                                </p>
+                            </div>
+
+                            <div class="bg-slate-50 p-5 rounded-xl border border-slate-200">
+                                <div class="flex items-center gap-2 mb-2 text-sky-500">
+                                    <i class="fa-solid fa-radio text-xl"></i>
+                                    <h5 class="font-bold text-slate-800 text-base md:text-lg">Transistor Radios</h5>
+                                </div>
+                                <p class="text-sm text-slate-500 leading-relaxed">
+                                    Run on standard AA dry cell batteries (DC) to keep you connected to critical weather updates and evacuation announcements.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SLIDE 12: ELECTRICAL SAFETY -->
+                <div id="slide-12" class="slide-content w-full h-full flex flex-col justify-between hidden">
+                    <div>
+                        <span class="text-sm font-bold text-rose-500 uppercase tracking-widest block mb-1">Warning Principles</span>
+                        <h3 class="font-title font-bold text-3xl md:text-5xl text-slate-800 mb-4 flex items-center gap-2">
+                            <i class="fa-solid fa-triangle-exclamation text-rose-500 text-4xl"></i> Electrical Safety in the Workshop
+                        </h3>
+                    </div>
+
+                    <div class="my-auto space-y-6">
+                        <p class="text-slate-600 text-lg md:text-xl lg:text-2xl leading-relaxed">
+                            Safety is the first rule of electrical work. Electric current from both alternating power lines and massive batteries can cause severe injury. Never underestimate the danger of a circuit, regardless of its voltage rating.
+                        </p>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                            <!-- Card 1 -->
+                            <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-3">
+                                <span class="text-rose-500 text-3xl block"><i class="fa-solid fa-hand-holding-droplet"></i></span>
+                                <h4 class="font-bold text-slate-800 text-base md:text-lg">Avoid Wet Hands</h4>
+                                <p class="text-sm text-slate-500 leading-relaxed">
+                                    Water dramatically lowers your skin resistance. Touching wall switches or plugging in devices with wet hands makes it incredibly easy to get shocked.
+                                </p>
+                            </div>
+                            <!-- Card 2 -->
+                            <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-3">
+                                <span class="text-rose-500 text-3xl block"><i class="fa-solid fa-ban"></i></span>
+                                <h4 class="font-bold text-slate-800 text-base md:text-lg">Exposed Wires</h4>
+                                <p class="text-sm text-slate-500 leading-relaxed">
+                                    Always inspect power cables. If you find split insulation or exposed copper wires, unplug the device immediately and have the cable replaced.
+                                </p>
+                            </div>
+                            <!-- Card 3 -->
+                            <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-3">
+                                <span class="text-rose-500 text-3xl block"><i class="fa-solid fa-circle-xmark"></i></span>
+                                <h4 class="font-bold text-slate-800 text-base md:text-lg">Never Pull Cords</h4>
+                                <p class="text-sm text-slate-500 leading-relaxed">
+                                    When unplugging an appliance, always grip the rigid plastic head of the plug. Tugging directly on the soft cable can pull internal connections loose.
+                                </p>
+                            </div>
+                            <!-- Card 4 -->
+                            <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-3">
+                                <span class="text-rose-500 text-3xl block"><i class="fa-solid fa-user-shield"></i></span>
+                                <h4 class="font-bold text-slate-800 text-base md:text-lg">Call a Professional</h4>
+                                <p class="text-sm text-slate-500 leading-relaxed">
+                                    For heavy installations or complex repairs, always seek the help of a licensed technician. Do not attempt DIY fixes on live mains.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="bg-rose-50 p-5 rounded-xl border border-rose-100 text-base md:text-lg text-rose-700 font-semibold text-center shadow-sm">
+                            ⚠️ BOTH Alternating Current and Direct Current are highly dangerous at high levels. AC tends to cause severe muscle locks, while DC can cause deep internal burns. Treat every wire with respect!
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SLIDE 13: OBSERVE AND IDENTIFY -->
+                <div id="slide-13" class="slide-content w-full h-full flex flex-col justify-between hidden">
+                    <div>
+                        <span class="text-sm font-bold text-sage-600 uppercase tracking-widest block mb-1">Practice &amp; Learn</span>
+                        <h3 class="font-title font-bold text-3xl md:text-5xl text-slate-800 mb-4">Activity: Observe and Identify</h3>
+                        <p class="text-slate-600 text-lg md:text-xl lg:text-2xl leading-relaxed mb-4">
+                            Look at each common item below and determine if it operates primarily on <strong>Alternating Current (AC)</strong> directly from the wall, or <strong>Direct Current (DC)</strong> from a storage battery or adapter.
+                        </p>
+                    </div>
+
+                    <!-- Optimized non-overlapping layout -->
+                    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-5 my-auto w-full">
+                        <div class="bg-slate-50 border border-slate-200 p-5 rounded-xl text-center flex flex-col justify-between items-center h-52 hover-card shadow-sm transition-all">
+                            <i class="fa-solid fa-bowl-food text-tealAccent-500 text-5xl mt-2"></i>
+                            <h4 class="font-bold text-slate-800 text-base">Rice Cooker</h4>
+                            <span class="text-xs bg-tealAccent-500 text-white font-bold px-3 py-1.5 rounded-full uppercase">AC (220V Outlet)</span>
+                        </div>
+                        <div class="bg-slate-50 border border-slate-200 p-5 rounded-xl text-center flex flex-col justify-between items-center h-52 hover-card shadow-sm transition-all">
+                            <i class="fa-solid fa-mobile-screen-button text-sage-500 text-5xl mt-2"></i>
+                            <h4 class="font-bold text-slate-800 text-base">Mobile Phone</h4>
+                            <span class="text-xs bg-sage-500 text-white font-bold px-3 py-1.5 rounded-full uppercase">DC (5V Battery)</span>
+                        </div>
+                        <div class="bg-slate-50 border border-slate-200 p-5 rounded-xl text-center flex flex-col justify-between items-center h-52 hover-card shadow-sm transition-all">
+                            <i class="fa-solid fa-flashlight text-sage-500 text-5xl mt-2"></i>
+                            <h4 class="font-bold text-slate-800 text-base">Flashlight</h4>
+                            <span class="text-xs bg-sage-500 text-white font-bold px-3 py-1.5 rounded-full uppercase">DC (AA Cells)</span>
+                        </div>
+                        <div class="bg-slate-50 border border-slate-200 p-5 rounded-xl text-center flex flex-col justify-between items-center h-52 hover-card shadow-sm transition-all">
+                            <i class="fa-solid fa-car-battery text-sage-500 text-5xl mt-2"></i>
+                            <h4 class="font-bold text-slate-800 text-base">Power Bank</h4>
+                            <span class="text-xs bg-sage-500 text-white font-bold px-3 py-1.5 rounded-full uppercase">DC (USB Storage)</span>
+                        </div>
+                        <div class="bg-slate-50 border border-slate-200 p-5 rounded-xl text-center flex flex-col justify-between items-center h-52 hover-card shadow-sm transition-all">
+                            <i class="fa-solid fa-solar-panel text-sage-500 text-5xl mt-2"></i>
+                            <h4 class="font-bold text-slate-800 text-base">Solar Panel</h4>
+                            <span class="text-xs bg-sage-500 text-white font-bold px-3 py-1.5 rounded-full uppercase">DC (PV Energy)</span>
+                        </div>
+                        <div class="bg-slate-50 border border-slate-200 p-5 rounded-xl text-center flex flex-col justify-between items-center h-52 hover-card shadow-sm transition-all">
+                            <i class="fa-solid fa-fan text-tealAccent-500 text-5xl mt-2"></i>
+                            <h4 class="font-bold text-slate-800 text-base">Electric Fan</h4>
+                            <span class="text-xs bg-tealAccent-500 text-white font-bold px-3 py-1.5 rounded-full uppercase">AC (Standard Grid)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SLIDE 14: REAL-LIFE SITUATIONS -->
+                <div id="slide-14" class="slide-content w-full h-full flex flex-col justify-between hidden">
+                    <div>
+                        <span class="text-sm font-bold text-tealAccent-500 uppercase tracking-widest block mb-1">Scenario Analysis</span>
+                        <h3 class="font-title font-bold text-3xl md:text-5xl text-slate-800 mb-4">Practical Classroom Situations</h3>
+                        <p class="text-slate-600 text-lg md:text-xl lg:text-2xl leading-relaxed mb-6">
+                            Let us use our problem-solving skills to analyze these real-world electronics situations. Think about the components involved and the physics behind each.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 my-auto">
+                        <!-- Scenario 1 -->
+                        <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-4 hover-card transition-all">
+                            <div class="flex items-center gap-2 text-tealAccent-500 font-bold text-lg">
+                                <i class="fa-solid fa-laptop text-2xl"></i>
+                                <span>Situation A: The Warm Laptop Adapter</span>
+                            </div>
+                            <p class="text-sm md:text-base lg:text-lg text-slate-600 leading-relaxed">
+                                When you plug in your laptop to charge, the black plastic charger brick lying on the floor gets warm to the touch after some time. Why does this heat release happen?
+                            </p>
+                            <p class="text-xs md:text-sm text-slate-500 bg-slate-50 p-4 rounded border border-slate-100 font-semibold leading-relaxed">
+                                💡 <strong>Explanation:</strong> The laptop battery requires low-voltage Direct Current, while your wall provides high-voltage Alternating Current. As components inside the adapter (like copper transformers and silicon rectifiers) step down the voltage and convert the wave-like AC to smooth DC, some electrical energy is naturally lost as thermal heat. This is a normal byproduct of electrical work.
+                            </p>
+                        </div>
+
+                        <!-- Scenario 2 -->
+                        <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-4 hover-card transition-all">
+                            <div class="flex items-center gap-2 text-sage-500 font-bold text-lg">
+                                <i class="fa-solid fa-sun text-2xl"></i>
+                                <span>Situation B: Charging on a Solar Microgrid</span>
+                            </div>
+                            <p class="text-sm md:text-base lg:text-lg text-slate-600 leading-relaxed">
+                                A local barangay hall in an off-grid island barangay installs rooftop solar panels. During the day, they use the solar system to run a standard AC stand fan and a refrigerator. What is happening inside this setup?
+                            </p>
+                            <p class="text-xs md:text-sm text-slate-500 bg-slate-50 p-4 rounded border border-slate-100 font-semibold leading-relaxed">
+                                💡 <strong>Explanation:</strong> The solar cells absorb sunlight and convert it into low-voltage DC. For the heavy refrigerator and electric fan to operate, this power must pass through a system inverter. The inverter takes the flat DC flow and reshapes it into a 220V Alternating Current wave, mimicking a standard household outlet.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SLIDE 15: THINK-PAIR-SHARE -->
+                <div id="slide-15" class="slide-content w-full h-full flex flex-col justify-between hidden">
+                    <div>
+                        <span class="text-sm font-bold text-tealAccent-500 uppercase tracking-widest block mb-1">Collaboration</span>
+                        <h3 class="font-title font-bold text-3xl md:text-5xl text-slate-800 mb-4">Think-Pair-Share</h3>
+                    </div>
+
+                    <div class="my-auto space-y-6">
+                        <div class="bg-slate-50 rounded-xl p-8 border border-slate-200 space-y-4 shadow-sm">
+                            <p class="text-slate-700 text-lg md:text-xl lg:text-2xl leading-relaxed font-bold text-center">
+                                Instructions: Spend two minutes thinking about these questions on your own. Then, turn to your seatmate, combine your ideas, and be ready to explain your answers to the class.
+                            </p>
+
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-2">
+                                <div class="bg-white p-5 rounded-lg border border-slate-200 hover-card shadow-sm transition-all">
+                                    <span class="block text-xs font-bold text-tealAccent-500 uppercase mb-2">Question 1</span>
+                                    <p class="text-sm text-slate-600 leading-relaxed font-semibold">
+                                        "What would happen to your smartphone if you cut open a USB cable and connected its delicate internal wires directly to a 220V wall socket?"
+                                    </p>
+                                </div>
+                                <div class="bg-white p-5 rounded-lg border border-slate-200 hover-card shadow-sm transition-all">
+                                    <span class="block text-xs font-bold text-sage-500 uppercase mb-2">Question 2</span>
+                                    <p class="text-sm text-slate-600 leading-relaxed font-semibold">
+                                        "Which device do you think is safer for a home workshop: a battery-powered drill (DC) or a drill that plugs directly into a wall socket (AC)? Why?"
+                                    </p>
+                                </div>
+                                <div class="bg-white p-5 rounded-lg border border-slate-200 hover-card shadow-sm transition-all">
+                                    <span class="block text-xs font-bold text-warmYellow-500 uppercase mb-2">Question 3</span>
+                                    <p class="text-sm text-slate-600 leading-relaxed font-semibold">
+                                        "Why do batteries only store Direct Current (DC) electricity? Why is storing Alternating Current (AC) physically impossible?"
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="text-sm md:text-base text-slate-500 bg-teal-50 border border-teal-100 p-4 rounded text-center font-bold shadow-sm">
+                            <strong>Teacher's Tip:</strong> Guide students to think about how electrochemical batteries store energy through static positive and negative charges, which cannot naturally switch back and forth.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SLIDE 16: COMMUNITY APPLICATION -->
+                <div id="slide-16" class="slide-content w-full h-full flex flex-col justify-between hidden">
+                    <div>
+                        <span class="text-sm font-bold text-tealAccent-500 uppercase tracking-widest block mb-1">Local Application</span>
+                        <h3 class="font-title font-bold text-3xl md:text-5xl text-slate-800 mb-4">Typhoon Evacuation &amp; Emergency Power</h3>
+                    </div>
+
+                    <div class="my-auto space-y-6">
+                        <p class="text-slate-600 text-lg md:text-xl lg:text-2xl leading-relaxed">
+                            Imagine a strong typhoon makes landfall, knocking down regional power lines and causing a total electrical blackout that lasts for several days. This is a very common situation in many parts of our archipelago.
+                        </p>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                            <div class="bg-slate-50 p-6 rounded-xl border border-slate-200 space-y-4 shadow-sm">
+                                <h4 class="font-bold text-slate-800 text-lg md:text-xl flex items-center gap-2">
+                                    <i class="fa-solid fa-triangle-exclamation text-amber-500 text-xl"></i> The Safety Challenge
+                                </h4>
+                                <p class="text-sm text-slate-500 leading-relaxed">
+                                    Without household AC grid power, standard refrigeration, main house fans, and standard television networks stop working. Communication and lighting quickly become your top priorities.
+                                </p>
+                                <p class="text-sm text-slate-600 leading-relaxed font-semibold">
+                                    A smart family will rely on portable DC systems (dry cell batteries, rechargeable lead batteries, and power banks) to keep emergency radios, handheld lights, and essential communications going.
+                                </p>
+                            </div>
+
+                            <div class="bg-slate-50 p-6 rounded-xl border border-slate-200 space-y-4 shadow-sm">
+                                <h4 class="font-bold text-slate-800 text-lg md:text-xl flex items-center gap-2">
+                                    <i class="fa-solid fa-clipboard-list text-tealAccent-500 text-xl"></i> Your Disaster Preparation Plan
+                                </h4>
+                                <p class="text-sm text-slate-600 leading-relaxed font-bold">
+                                    List the critical DC devices you should check and keep fully charged ahead of an incoming storm:
+                                </p>
+                                <ul class="space-y-2 text-sm md:text-base text-slate-600 font-semibold">
+                                    <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-500"></i> High-capacity USB power banks (for mobile devices)</li>
+                                    <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-500"></i> Rechargeable emergency LED lanterns &amp; flashlights</li>
+                                    <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-500"></i> Fresh AA or AAA dry cell batteries for radios</li>
+                                    <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-500"></i> Solar pathway lights (can be brought indoors at night)</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SLIDE 17: INTERACTIVE QUICK CHECK -->
+                <div id="slide-17" class="slide-content w-full h-full flex flex-col justify-between hidden">
+                    <div>
+                        <span class="text-sm font-bold text-amber-500 uppercase tracking-widest block mb-1">Knowledge Assessment</span>
+                        <h3 class="font-title font-bold text-3xl md:text-5xl text-slate-800 mb-2">Interactive Review Quiz</h3>
+                    </div>
+
+                    <!-- Interactive Quiz Area -->
+                    <div class="my-auto bg-slate-50 border border-slate-200 rounded-2xl p-6 md:p-8 w-full max-w-4xl mx-auto shadow-md">
+                        <!-- Progress & Score Header -->
+                        <div class="flex justify-between items-center mb-6 pb-4 border-b border-slate-200">
+                            <span id="quiz-progress" class="text-xs md:text-sm font-bold text-tealAccent-500 bg-teal-50 px-4 py-2 rounded-full uppercase">
+                                Question 1 of 5
+                            </span>
+                            <span id="quiz-score" class="text-xs md:text-sm font-bold text-slate-600">
+                                Current Score: 0/5
+                            </span>
+                        </div>
+
+                        <!-- Question Screen Container -->
+                        <div id="quiz-active-screen" class="space-y-6">
+                            <p id="quiz-question-text" class="font-title font-semibold text-slate-800 text-lg md:text-xl lg:text-2xl leading-relaxed">
+                                Loading question...
+                            </p>
+
+                            <!-- Answer Choice Buttons Grid -->
+                            <div id="quiz-options-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <!-- Option buttons will be generated by script -->
+                            </div>
+
+                            <!-- Footer Navigation inside Quiz -->
+                            <div class="flex justify-between items-center pt-4">
+                                <span id="quiz-feedback-text" class="text-sm font-semibold text-slate-500 italic">
+                                    Select an option above to test your understanding.
+                                </span>
+                                <button id="quiz-next-btn" onclick="quizNextQuestion()" class="bg-tealAccent-500 hover:bg-tealAccent-600 text-white font-bold px-5 py-2.5 rounded-lg text-sm flex items-center gap-2 transition shadow-sm hidden">
+                                    Next Question <i class="fa-solid fa-arrow-right"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Final Score Results Screen (Hidden initially) -->
+                        <div id="quiz-result-screen" class="hidden text-center py-8 space-y-6">
+                            <div class="w-20 h-20 bg-amber-500 text-white rounded-full flex items-center justify-center text-4xl mx-auto shadow-md">
+                                <i class="fa-solid fa-trophy"></i>
+                            </div>
+                            <h4 class="font-title font-bold text-3xl text-slate-800">Quiz Completed!</h4>
+                            <p class="text-slate-600 text-lg md:text-xl">
+                                You achieved a final score of <strong id="final-score-text" class="text-tealAccent-500 text-2xl">0 / 5</strong>.
+                            </p>
+                            <p id="quiz-achievement-text" class="text-sm md:text-base font-semibold text-slate-500 max-w-lg mx-auto leading-relaxed">
+                                Good attempt! Spend some more time reviewing your electronics definitions to improve further.
+                            </p>
+                            <button onclick="resetReviewQuiz()" class="bg-tealAccent-500 hover:bg-tealAccent-600 text-white font-bold text-sm px-6 py-3 rounded-lg transition shadow-md inline-flex items-center gap-2">
+                                <i class="fa-solid fa-arrow-rotate-left"></i> Restart Quiz
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SLIDE 18: THE BIG IDEA -->
+                <div id="slide-18" class="slide-content w-full h-full flex flex-col justify-between hidden">
+                    <div>
+                        <span class="text-sm font-bold text-tealAccent-500 uppercase tracking-widest block mb-1">Key Takeaway</span>
+                        <h3 class="font-title font-bold text-3xl md:text-5xl text-slate-800 mb-4">The Big Idea</h3>
+                    </div>
+
+                    <div class="my-auto max-w-4xl space-y-6">
+                        <!-- Centered Infographic block with summary paragraphs -->
+                        <div class="bg-tealAccent-500 text-white rounded-2xl p-8 md:p-10 shadow-md">
+                            <div class="flex flex-col md:flex-row items-center gap-8">
+                                <div class="text-6xl md:text-7xl text-amber-300">
+                                    <i class="fa-solid fa-circle-nodes"></i>
+                                </div>
+                                <div class="space-y-4">
+                                    <h4 class="font-title font-bold text-xl md:text-3xl text-white">Electricity is a Collaborative System</h4>
+                                    <p class="text-sm md:text-base lg:text-lg text-teal-50/90 leading-relaxed">
+                                        The fundamental lesson of modern electricity is that we do not have to choose between Alternating Current and Direct Current. They are not competing technologies anymore; instead, they operate together to power our entire digital world.
+                                    </p>
+                                    <p class="text-sm md:text-base lg:text-lg text-teal-50/90 leading-relaxed">
+                                        By understanding their properties—the high-voltage power transmission of AC and the stable, reliable energy storage of DC—we can design safer home systems, support eco-friendly solar grids, and protect our households during disaster situations.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="text-sm text-slate-400">Standard Lesson Summary • TLE Grade 8</div>
+                </div>
+
+                <!-- SLIDE 19: NIKOLA TESLA QUOTE SLIDE -->
+                <div id="slide-19" class="slide-content w-full h-full flex flex-col justify-between hidden">
+                    <div>
+                        <span class="text-sm font-bold text-slate-400 uppercase tracking-widest block mb-1">Inspirational Mind</span>
+                        <h3 class="font-title font-bold text-2xl text-slate-400 mb-4">Historical Reflection</h3>
+                    </div>
+
+                    <div class="my-auto max-w-3xl mx-auto text-center space-y-8">
+                        <span class="text-7xl text-tealAccent-500/20 block"><i class="fa-solid fa-quote-left"></i></span>
+                        <blockquote class="font-title font-bold text-3xl md:text-5xl text-slate-800 leading-relaxed italic">
+                            "I don't care that they stole my idea, I care that they don't have any of their own."
+                        </blockquote>
+                        <cite class="block font-bold text-lg md:text-xl uppercase tracking-widest text-tealAccent-500">
+                            — NIKOLA TESLA
+                        </cite>
+                    </div>
+
+                    <div class="text-sm text-slate-400 text-center font-bold">Thank you for participating! Let's work together to use electricity safely.</div>
+                </div>
+
+            </div>
+
+            <!-- Presentation View Slide Controller Footer -->
+            <footer id="slide-control-footer" class="bg-slate-50 border-t border-slate-200 px-6 py-4 flex justify-between items-center select-none z-10 no-print">
+                <button onclick="navigateSlide(-1)" class="bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 hover:text-slate-900 w-12 h-12 md:w-auto md:px-5 rounded-xl flex items-center justify-center gap-2 transition text-sm font-bold shadow-sm">
+                    <i class="fa-solid fa-chevron-left"></i> <span class="hidden md:inline">Previous</span>
+                </button>
+
+                <!-- Dropdown selector and slide counter -->
+                <div class="flex items-center gap-3">
+                    <select id="slide-dropdown-selector" onchange="onSlideSelect(this.value)" class="bg-white border border-slate-200 text-slate-700 text-xs md:text-sm font-bold rounded-lg px-3 py-2.5 focus:outline-none focus:border-tealAccent-500 shadow-sm cursor-pointer">
+                        <!-- Options filled via javascript -->
+                    </select>
+                    <span id="slide-num-indicator" class="text-sm md:text-base text-slate-500 font-bold tracking-wider">
+                        1 of 19
+                    </span>
+                </div>
+
+                <button onclick="navigateSlide(1)" class="bg-tealAccent-500 hover:bg-tealAccent-600 text-white w-12 h-12 md:w-auto md:px-6 rounded-xl flex items-center justify-center gap-2 transition text-sm font-bold shadow-md">
+                    <span class="hidden md:inline">Next</span> <i class="fa-solid fa-chevron-right"></i>
+                </button>
+            </footer>
+
+        </div>
+    </main>
+
+    <!-- Google Slides Export Information Modal -->
+    <div id="export-modal" class="fixed inset-0 bg-slate-900/55 flex items-center justify-center z-50 p-4 hidden no-print">
+        <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl relative">
+            <button onclick="toggleExportModal(false)" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 text-xl">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <h3 class="font-title font-bold text-2xl text-slate-800 mb-2 flex items-center gap-2">
+                <i class="fa-solid fa-file-export text-amber-500"></i> Export to Google Slides
+            </h3>
+            <p class="text-slate-600 text-sm md:text-base mb-6 leading-relaxed">
+                Direct cloud-saving to a third-party site like Google Slides is locked behind web security credentials. Select one of these convenient export paths below:
+            </p>
+
+            <div class="space-y-4 mb-6">
+                <!-- Method 1: PowerPoint Deck Export -->
+                <div class="p-4 bg-emerald-50/50 rounded-xl border border-emerald-200 flex gap-3.5 items-start hover:bg-emerald-50 transition-all">
+                    <span class="bg-emerald-500 text-white w-7 h-7 rounded-full flex items-center justify-center font-bold text-sm flex-shrink-0 mt-0.5">1</span>
+                    <div class="space-y-1.5 flex-grow">
+                        <h4 class="font-bold text-slate-800 text-sm md:text-base">Download Native PowerPoint File (.pptx)</h4>
+                        <p class="text-slate-500 text-[11px] md:text-xs leading-normal">
+                            Compiles a real, fully styled slide deck file instantly on your computer. You can upload this directly to Google Drive and convert it to editable Google Slides!
+                        </p>
+                        <button onclick="exportToPowerPoint()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] md:text-xs px-4 py-2 rounded-xl font-bold shadow-md flex items-center gap-1.5 transition">
+                            <i class="fa-solid fa-file-powerpoint"></i> Save PowerPoint Slides
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Method 2: Landscape PDF -->
+                <div class="p-4 bg-slate-50 rounded-xl border border-slate-200 flex gap-3.5 items-start hover:bg-slate-100 transition-all">
+                    <span class="bg-tealAccent-500 text-white w-7 h-7 rounded-full flex items-center justify-center font-bold text-sm flex-shrink-0 mt-0.5">2</span>
+                    <div class="space-y-1.5 flex-grow">
+                        <h4 class="font-bold text-slate-800 text-sm md:text-base">Save Landscape PDF</h4>
+                        <p class="text-slate-500 text-[11px] md:text-xs leading-normal">Generates clean horizontal pages designed directly for front projectors or screen displays.</p>
+                        <button onclick="triggerPdfExport()" class="bg-tealAccent-500 hover:bg-tealAccent-600 text-white text-[11px] md:text-xs px-4 py-2 rounded-xl font-bold shadow-md flex items-center gap-1.5 transition">
+                            <i class="fa-solid fa-file-pdf"></i> Download PDF Deck
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Method 3: Outline copy -->
+                <div class="p-4 bg-slate-50 rounded-xl border border-slate-200 flex gap-3.5 items-start hover:bg-slate-100 transition-all">
+                    <span class="bg-amber-500 text-white w-7 h-7 rounded-full flex items-center justify-center font-bold text-sm flex-shrink-0 mt-0.5">3</span>
+                    <div class="space-y-1.5 flex-grow">
+                        <h4 class="font-bold text-slate-800 text-sm md:text-base">Copy Text Outline</h4>
+                        <p class="text-slate-500 text-[11px] md:text-xs leading-normal">Copies structured slide layout text to paste easily into automatic presentation engines.</p>
+                        <button onclick="copyDeckOutline()" class="bg-amber-500 hover:bg-amber-600 text-white text-[11px] md:text-xs px-4 py-2 rounded-xl font-bold shadow-md flex items-center gap-1.5 transition">
+                            <i class="fa-solid fa-copy"></i> Copy Outline
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center">
+                <button onclick="toggleExportModal(false)" class="text-xs font-bold text-slate-500 hover:text-slate-800">Close Window</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Presentation and Interactive Quiz Controller Script -->
+    <script>
+        const totalSlides = 19;
+        let currentSlide = 1;
+
+        // Slide Title mapping for dropdown
+        const slideTitles = {
+            1: "1. Title Page",
+            2: "2. Essential Questions",
+            3: "3. The War of Currents",
+            4: "4. Development Timeline",
+            5: "5. What is AC?",
+            6: "6. What is DC?",
+            7: "7. Side-by-Side Guide",
+            8: "8. Why We Need Both",
+            9: "9. Household Examples",
+            10: "10. Rooftop Solar Power",
+            11: "11. Disaster Blackouts",
+            12: "12. Electrical Safety",
+            13: "13. Activity: Identify",
+            14: "14. Classroom Scenarios",
+            15: "15. Think-Pair-Share",
+            16: "16. Emergency Power Planning",
+            17: "17. Interactive Check",
+            18: "18. The Big Idea Summary",
+            19: "19. Historical Reflection"
+        };
+
+        // Quiz Data - Exactly 5 Questions designed for Filipino Grade 8 TLE Students
+        const quizDatabase = [
+            {
+                question: "1. Which type of electric current is supplied directly by power plants (like Meralco) to standard Philippine household outlets?",
+                options: [
+                    "A) 12V Direct Current (DC)",
+                    "B) 220V Alternating Current (AC) at 60 Hz",
+                    "C) 110V Direct Current (DC) at 50 Hz",
+                    "D) Pulsating Micro-voltage Current"
+                ],
+                correctIndex: 1,
+                tip: "Our public power grid uses alternating cycles to transmit electrical energy across provinces without losing power."
+            },
+            {
+                question: "2. Why is Direct Current (DC) used instead of Alternating Current (AC) inside portable smartphones and laptop screens?",
+                options: [
+                    "A) DC can travel long distances over transmission wires much better.",
+                    "B) DC matches the high voltage power of heavy kitchen ovens.",
+                    "C) Digital microprocessors require a perfectly flat, steady voltage to calculate safe data without interference.",
+                    "D) DC electricity switches direction back and forth, which cools down the phone motherboard."
+                ],
+                correctIndex: 2,
+                tip: "Computers require highly stable voltages (constant flow) to read binary records safely without frying tiny microchips."
+            },
+            {
+                question: "3. Rooftop solar panels generate Direct Current (DC). What electronic unit is needed to run a standard AC fan on this system?",
+                options: [
+                    "A) A Step-up Transformer",
+                    "B) A Power Inverter",
+                    "C) A Chemical Capacitor",
+                    "D) A Mechanical Alternator"
+                ],
+                correctIndex: 1,
+                tip: "An inverter takes flat solar DC and reshapes its pathway into standard alternating household AC waves."
+            },
+            {
+                question: "4. Why does a standard laptop charger block get warm when it is plugged in for a long time?",
+                options: [
+                    "A) The charger brick is defective and must be thrown out immediately.",
+                    "B) Converting alternating current into a stable DC flow and stepping down high voltage naturally releases some heat as waste.",
+                    "C) The charger brick absorbs heat directly from the room's air conditioner to run faster.",
+                    "D) It is generating static charges on the wire casing to store extra fuel."
+                ],
+                correctIndex: 1,
+                tip: "The internal process of converting wavy AC mains power to smooth low-voltage DC causes power loss in the form of safe warmth."
+            },
+            {
+                question: "5. During a major typhoon outage (brownout), why is keeping a portable DC Power Bank charged a critical safety priority?",
+                options: [
+                    "A) It can be used to run heavy kitchen stoves and rice cookers to prepare meals.",
+                    "B) It stores safe chemical DC energy to keep mobile phones charged, securing your household's emergency communication lines.",
+                    "C) It directly alters the voltage of regional power lines to end the blackout.",
+                    "D) It converts the humidity from storm clouds into clean municipal water."
+                ],
+                correctIndex: 1,
+                tip: "Because power banks hold static DC battery energy, they are portable life-lines for keeping communications alive during disasters."
+            }
+        ];
+
+        // Quiz State tracking
+        let quizCurrentIndex = 0;
+        let quizScore = 0;
+        let quizAnswered = false;
+
+        window.onload = function() {
+            populateSlideDropdown();
+            showSlide(currentSlide);
+            initializeReviewQuiz();
+
+            // Setup keyboard navigation
+            document.addEventListener('keydown', function(event) {
+                if (event.key === 'ArrowRight' || event.key === 'Space') {
+                    navigateSlide(1);
+                } else if (event.key === 'ArrowLeft') {
+                    navigateSlide(-1);
+                }
+            });
+        };
+
+        // Custom Toast Notification instead of alert()
+        function showNotification(message, isSuccess = true) {
+            const toast = document.getElementById('toast-notification');
+            const icon = document.getElementById('toast-icon');
+            const msg = document.getElementById('toast-message');
+
+            msg.innerText = message;
+            if (isSuccess) {
+                icon.innerHTML = '<i class="fa-solid fa-circle-check text-emerald-400 text-lg"></i>';
+            } else {
+                icon.innerHTML = '<i class="fa-solid fa-triangle-exclamation text-amber-400 text-lg"></i>';
+            }
+
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 5000);
+        }
+
+        // Populates slide selector dropdown list
+        function populateSlideDropdown() {
+            const dropdown = document.getElementById('slide-dropdown-selector');
+            dropdown.innerHTML = '';
+            for (let i = 1; i <= totalSlides; i++) {
+                const opt = document.createElement('option');
+                opt.value = i;
+                opt.innerText = slideTitles[i] || `Slide ${i}`;
+                dropdown.appendChild(opt);
+            }
+        }
+
+        // Handles drop down select navigate
+        function onSlideSelect(slideVal) {
+            currentSlide = parseInt(slideVal);
+            showSlide(currentSlide);
+        }
+
+        // Standard Navigation increments
+        function navigateSlide(direction) {
+            currentSlide += direction;
+            if (currentSlide < 1) currentSlide = 1;
+            if (currentSlide > totalSlides) currentSlide = totalSlides;
+            showSlide(currentSlide);
+        }
+
+        // Applies active state display classes
+        function showSlide(num) {
+            // Update Indicator values
+            document.getElementById('slide-num-indicator').innerText = `${num} of ${totalSlides}`;
+            document.getElementById('slide-dropdown-selector').value = num;
+
+            // Hide all slides
+            const slides = document.querySelectorAll('.slide-content');
+            slides.forEach(slide => {
+                slide.classList.add('hidden');
+            });
+
+            // Render Target Active Slide
+            const targetSlide = document.getElementById(`slide-${num}`);
+            if (targetSlide) {
+                targetSlide.classList.remove('hidden');
+            }
+        }
+
+        // Quiz Engine Functions
+        function initializeReviewQuiz() {
+            quizCurrentIndex = 0;
+            quizScore = 0;
+            quizAnswered = false;
+            
+            // Show Active panel, hide result panel
+            document.getElementById('quiz-active-screen').classList.remove('hidden');
+            document.getElementById('quiz-result-screen').classList.add('hidden');
+            
+            renderQuizQuestion();
+        }
+
+        function renderQuizQuestion() {
+            quizAnswered = false;
+            const qData = quizDatabase[quizCurrentIndex];
+
+            // Progress Indicators update
+            document.getElementById('quiz-progress').innerText = `Question ${quizCurrentIndex + 1} of 5`;
+            document.getElementById('quiz-score').innerText = `Current Score: ${quizScore}/5`;
+            document.getElementById('quiz-question-text').innerText = qData.question;
+            document.getElementById('quiz-feedback-text').innerText = "Select an option above to test your understanding.";
+            document.getElementById('quiz-feedback-text').className = "text-sm font-semibold text-slate-500 italic";
+            
+            // Hide next button until selection is made
+            document.getElementById('quiz-next-btn').classList.add('hidden');
+
+            // Generate Option Buttons dynamically
+            const grid = document.getElementById('quiz-options-grid');
+            grid.innerHTML = '';
+
+            qData.options.forEach((optText, idx) => {
+                const btn = document.createElement('button');
+                btn.className = "quiz-choice-btn w-full bg-white hover:bg-slate-50 border border-slate-200 rounded-xl p-5 text-left font-bold text-slate-700 hover:text-slate-900 text-sm md:text-base shadow-sm transition-all flex justify-between items-center cursor-pointer";
+                btn.innerHTML = `<span>${optText}</span> <i class="choice-icon fa-regular fa-circle text-slate-300"></i>`;
+                btn.setAttribute('onclick', `checkQuizAnswer(this, ${idx})`);
+                grid.appendChild(btn);
+            });
+        }
+
+        // Answer Validation Action
+        function checkQuizAnswer(btnElement, choiceIdx) {
+            if (quizAnswered) return; // Block double clicking
+            quizAnswered = true;
+
+            const qData = quizDatabase[quizCurrentIndex];
+            const buttons = document.querySelectorAll('.quiz-choice-btn');
+
+            // Block further button selection
+            buttons.forEach(btn => btn.disabled = true);
+
+            // Correct choice matches
+            if (choiceIdx === qData.correctIndex) {
+                // Earn Point
+                quizScore++;
+                
+                // Apply Correct styling
+                btnElement.className = "quiz-choice-btn w-full bg-emerald-50 border-2 border-emerald-500 rounded-xl p-5 text-left font-bold text-emerald-800 text-sm md:text-base shadow-sm transition-all flex justify-between items-center";
+                btnElement.querySelector('.choice-icon').className = "choice-icon fa-solid fa-circle-check text-emerald-600 text-lg";
+                
+                // Show Encouragement
+                document.getElementById('quiz-feedback-text').innerText = "Correct! " + qData.tip;
+                document.getElementById('quiz-feedback-text').className = "text-sm font-semibold text-emerald-600 max-w-lg";
+            } else {
+                // Apply Incorrect styling
+                btnElement.className = "quiz-choice-btn w-full bg-rose-50 border-2 border-rose-500 rounded-xl p-5 text-left font-bold text-rose-800 text-sm md:text-base shadow-sm transition-all flex justify-between items-center";
+                btnElement.querySelector('.choice-icon').className = "choice-icon fa-solid fa-circle-xmark text-rose-600 text-lg";
+
+                // Highlight correct index choice
+                const correctBtn = buttons[qData.correctIndex];
+                correctBtn.className = "quiz-choice-btn w-full bg-emerald-50 border-2 border-emerald-500 rounded-xl p-5 text-left font-bold text-emerald-800 text-sm md:text-base shadow-sm transition-all flex justify-between items-center";
+                correctBtn.querySelector('.choice-icon').className = "choice-icon fa-solid fa-circle-check text-emerald-600 text-lg";
+
+                // Show Explanation Tip
+                document.getElementById('quiz-feedback-text').innerText = "Incorrect. Explanation: " + qData.tip;
+                document.getElementById('quiz-feedback-text').className = "text-sm font-semibold text-rose-600 max-w-lg";
+            }
+
+            // Update live scores
+            document.getElementById('quiz-score').innerText = `Current Score: ${quizScore}/5`;
+
+            // Display Next button
+            document.getElementById('quiz-next-btn').classList.remove('hidden');
+        }
+
+        // Quiz Question Progression
+        function quizNextQuestion() {
+            quizCurrentIndex++;
+            if (quizCurrentIndex < quizDatabase.length) {
+                renderQuizQuestion();
+            } else {
+                renderQuizResults();
+            }
+        }
+
+        // Renders Final Evaluation Summary card
+        function renderQuizResults() {
+            document.getElementById('quiz-active-screen').classList.add('hidden');
+            document.getElementById('quiz-result-screen').classList.remove('hidden');
+
+            // Populate Score numbers
+            document.getElementById('final-score-text').innerText = `${quizScore} / 5`;
+
+            // Give helpful summary advice based on score benchmarks
+            const adviceElement = document.getElementById('quiz-achievement-text');
+            if (quizScore === 5) {
+                adviceElement.innerText = "Excellent! You scored 100%! You have an exceptional understanding of Alternating and Direct Current principles.";
+            } else if (quizScore >= 3) {
+                adviceElement.innerText = "Great job! You passed the assessment successfully. Review the concepts once more to get a perfect score.";
+            } else {
+                adviceElement.innerText = "Good try! We suggest scrolling through the lesson guide slide pages again to strengthen your core knowledge of AC and DC systems.";
+            }
+        }
+
+        // Resets the Quiz back to question 1
+        function resetReviewQuiz() {
+            initializeReviewQuiz();
+        }
+
+        // Modal Control Toggle
+        function toggleExportModal(show) {
+            const modal = document.getElementById('export-modal');
+            if (show) {
+                modal.classList.remove('hidden');
+            } else {
+                modal.classList.add('hidden');
+            }
+        }
+
+        // Format and Print slides to landscape PDF (the premium method to upload to slides)
+        function triggerPdfExport() {
+            toggleExportModal(false);
+            
+            // Show all slides temporarily for standard print engine processing
+            const slides = document.querySelectorAll('.slide-content');
+            slides.forEach(slide => {
+                slide.classList.remove('hidden');
+            });
+
+            // Trigger standard landscape page compilation
+            window.print();
+
+            // Restore currently active slide view after print triggers
+            showSlide(currentSlide);
+        }
+
+        // Compiles a gorgeous structured presentation outline for easy manual slide copying
+        function copyDeckOutline() {
+            const outline = `GRADE 8 TLE: AC/DC ELECTRICAL CONCEPTS PRESENTATION OUTLINE
+--------------------------------------------------------------
+
+SLIDE 1: Understanding Alternating Current and Direct Current
+- Subtitle: How different electrical systems power our home appliances, mobile devices, and solar energy installations across the Philippines.
+
+SLIDE 2: Essential Questions
+- What is Alternating Current?
+- What is Direct Current?
+- Why do we use both systems?
+- Where do we see them daily?
+- Why is this vital in emergencies?
+
+SLIDE 3: The War of Currents
+- Rivalry between Thomas Edison (championing Direct Current) and Nikola Tesla (championing Alternating Current) in the late 19th century. Tesla's AC standard won for commercial grid transmission because it can easily travel hundreds of kilometers through transformers.
+
+SLIDE 4: Timeline Milestones
+- 1880s: War of the Currents
+- 1893: Chicago World's Fair
+- 1900s: Global Expansion
+- Today: Modern Harmony
+
+SLIDE 5: What is Alternating Current (AC)?
+- Behavior: Charges reverse cycles constantly.
+- Local Standard: Supplied at 220V, 60Hz in Philippine households.
+- Best for heavy appliances (Refrigerators, Fans, Aircon, Rice Cookers).
+
+SLIDE 6: What is Direct Current (DC)?
+- Behavior: Constant unidirectional flatline river of voltage.
+- Best for microchips, computers, smartphone memory and static chemical battery storage.
+
+SLIDE 7: Side-by-Side Comparison Guide
+- AC: Reverses direction, long distance travel, grid supplied, cannot store directly.
+- DC: Flatline flow, short distance, battery and solar supplied, easily stored.
+
+SLIDE 8: Why Do We Need Both Systems?
+- Journey of charging a phone: Outlets supply AC (220V) -> Adapters rectify current and step down voltage -> Stable DC (5V) safely replenishes stored chemical battery power.
+
+SLIDE 9: Household Examples in Filipino Homes
+- AC: Standing Electric Fans, Inverter Aircon, Refrigerator, Microwaves, Television.
+- DC: Smartphones, Laptop microchips, emergency lantern batteries, solar lights.
+
+SLIDE 10: Solar Energy Conversion in the Philippines
+- Photovoltaic cells generate raw DC electricity. To run household AC standby fans, the electricity must pass through a system inverter to convert DC into standard 220V AC wave.
+
+SLIDE 11: Typhoon Blackouts & Disaster Preparation
+- Standard grid AC fails during typhoons. Families rely on battery cells storing static DC (Power banks, radios, emergency lanterns) for lifesaving lines of communication.
+
+SLIDE 12: Workshop Safety Guidelines
+- Avoid wet hands (lowers skin resistance).
+- Inspect exposed wires.
+- Never pull cords by the soft cable.
+- Always consult a licensed professional.
+
+SLIDE 13: Activity: Identify AC or DC
+- Rice Cooker (AC)
+- Mobile Phone (DC)
+- Flashlight (DC)
+- Power Bank (DC)
+- Solar Panel (DC)
+- Electric Fan (AC)
+
+SLIDE 14: Scenario Analysis
+- Scenario A: Laptop adapter getting warm is normal energy loss from converting wavy high voltage AC to flat low voltage DC.
+- Scenario B: Solar panels generate DC, converted to 220V AC wave via power inverter.
+
+SLIDE 15: Think-Pair-Share Guide Questions
+- Why can't phones connect directly to 220V outlets?
+- Which is safer: battery-powered tools (DC) or plug-in mains (AC)?
+- Why are batteries physically limited to storing DC?
+
+SLIDE 16: Typhoon Emergency Checklist
+- Keeping a priority list of essential communication and safety backup DC systems.
+
+SLIDE 17: Interactive Review Quiz (5 MCQs)
+
+SLIDE 18: Big Idea Summary
+- Electricity is a collaborative system where high-voltage AC and stored DC work together to power the modern Philippines.
+
+SLIDE 19: Historical Quote
+- "I don't care that they stole my idea, I care that they don't have any of their own." — Nikola Tesla`;
+
+            // Copy to clipboard via standard workaround
+            const dummyTextArea = document.createElement("textarea");
+            document.body.appendChild(dummyTextArea);
+            dummyTextArea.value = outline;
+            dummyTextArea.select();
+            document.execCommand("copy");
+            document.body.removeChild(dummyTextArea);
+
+            showNotification("Outline copied successfully! You can paste it into Google Slides' text-importer tools.", true);
+            toggleExportModal(false);
+        }
+
+        function exportToPowerPoint() {
+            try {
+                // Initialize PptxGenJS instance
+                let pptx = new PptxGenJS();
+                pptx.layout = 'LAYOUT_16x9';
+
+                // Configuration Variables
+                const fTitle = 'Poppins';
+                const fBody = 'Montserrat';
+                const colDark = '1E293B';
+                const colSage = '6C946C';
+                const colTeal = '3A817F';
+                const colAmber = 'F59E0B';
+                const colBg = 'F8FAFC';
+                const colWhite = 'FFFFFF';
+
+                // SLIDE 1: Title Slide
+                let s1 = pptx.addSlide();
+                s1.background = { color: colBg };
+                s1.addText("GRADE 8 TLE • ELECTRONICS SPECIALTY", { x: 0.8, y: 1.2, w: 10, h: 0.4, fontSize: 13, bold: true, color: colSage, fontFace: fTitle });
+                s1.addText("Understanding Alternating Current\nand Direct Current", { x: 0.8, y: 1.8, w: 11, h: 2.2, fontSize: 38, bold: true, color: colDark, fontFace: fTitle });
+                s1.addText("How different electrical systems power our home appliances, mobile devices, and solar energy installations across the Philippines.", { x: 0.8, y: 4.2, w: 9.5, h: 1.2, fontSize: 16, color: '475569', fontFace: fBody });
+
+                // SLIDE 2: Essential Questions
+                let s2 = pptx.addSlide();
+                s2.background = { color: colBg };
+                s2.addText("OUR LEARNING GOALS", { x: 0.8, y: 0.6, w: 10, h: 0.3, fontSize: 11, bold: true, color: colTeal, fontFace: fTitle });
+                s2.addText("Essential Questions", { x: 0.8, y: 1.0, w: 10, h: 0.6, fontSize: 30, bold: true, color: colDark, fontFace: fTitle });
+                
+                const questions = [
+                    "What is Alternating Current? (AC power grids)",
+                    "What is Direct Current? (low-voltage battery-operated gadgets)",
+                    "Why do we use both systems? (translating current types)",
+                    "Where do we see them daily? (household outlets vs chargers)",
+                    "Why is this vital in emergencies? (brownout preparedness)"
+                ];
+                questions.forEach((q, idx) => {
+                    let yOffset = 1.8 + (idx * 0.9);
+                    s2.addShape(pptx.ShapeType.rect, { x: 0.8, y: yOffset, w: 11, h: 0.7, fill: { color: colWhite }, line: { color: 'E2E8F0', width: 1 } });
+                    s2.addText(`${idx+1}`, { x: 1.0, y: yOffset + 0.1, w: 0.5, h: 0.5, fontSize: 18, bold: true, color: colTeal, fontFace: fTitle });
+                    s2.addText(q, { x: 1.5, y: yOffset + 0.15, w: 10, h: 0.4, fontSize: 14, color: colDark, fontFace: fBody });
+                });
+
+                // SLIDE 3: The War of Currents
+                let s3 = pptx.addSlide();
+                s3.background = { color: colBg };
+                s3.addText("HISTORY OF ELECTRICITY", { x: 0.8, y: 0.6, w: 10, h: 0.3, fontSize: 11, bold: true, color: colTeal, fontFace: fTitle });
+                s3.addText("The War of Currents", { x: 0.8, y: 1.0, w: 10, h: 0.6, fontSize: 30, bold: true, color: colDark, fontFace: fTitle });
+                
+                // Edison Card
+                s3.addShape(pptx.ShapeType.rect, { x: 0.8, y: 1.8, w: 5.4, h: 4.5, fill: { color: 'FEF3C7' }, line: { color: 'FCD34D', width: 1 } });
+                s3.addText("Thomas Edison (DC Champion)", { x: 1.1, y: 2.1, w: 4.8, h: 0.5, fontSize: 18, bold: true, color: '92400E', fontFace: fTitle });
+                s3.addText("Edison pioneered Direct Current (DC). DC was very safe, but it could not travel long distances. Early cities would have needed power generator plants on almost every single neighborhood block.", { x: 1.1, y: 2.8, w: 4.8, h: 3.2, fontSize: 13, color: '78350F', fontFace: fBody });
+
+                // Tesla Card
+                s3.addShape(pptx.ShapeType.rect, { x: 6.6, y: 1.8, w: 5.4, h: 4.5, fill: { color: 'E0F2FE' }, line: { color: '7DD3FC', width: 1 } });
+                s3.addText("Nikola Tesla (AC Champion)", { x: 6.9, y: 2.1, w: 4.8, h: 0.5, fontSize: 18, bold: true, color: '075985', fontFace: fTitle });
+                s3.addText("Tesla proved Alternating Current (AC) was better. Since AC changes direction, its voltage can be stepped up to extreme levels to travel hundreds of kilometers without losing power.", { x: 6.9, y: 2.8, w: 4.8, h: 3.2, fontSize: 13, color: '0369A1', fontFace: fBody });
+
+                // SLIDE 4: Timeline
+                let s4 = pptx.addSlide();
+                s4.background = { color: colBg };
+                s4.addText("DEVELOPMENT MILESTONES", { x: 0.8, y: 0.6, w: 10, h: 0.3, fontSize: 11, bold: true, color: colTeal, fontFace: fTitle });
+                s4.addText("Milestones in the Electrical Age", { x: 0.8, y: 1.0, w: 10, h: 0.6, fontSize: 30, bold: true, color: colDark, fontFace: fTitle });
+                
+                const timeline = [
+                    { year: "1880s", title: "War of Currents", desc: "Edison & Tesla battled over global lighting standards." },
+                    { year: "1893", title: "Chicago Fair", desc: "Tesla successfully lit up the major fair using stable AC." },
+                    { year: "1900s", title: "Global Expansion", desc: "Regional networks standardizing on AC grid structures." },
+                    { year: "Today", title: "Modern Harmony", desc: "AC runs our mains while DC fuels portable micro-gadgets." }
+                ];
+                timeline.forEach((item, idx) => {
+                    let xOffset = 0.8 + (idx * 2.9);
+                    s4.addShape(pptx.ShapeType.rect, { x: xOffset, y: 2.0, w: 2.7, h: 4.0, fill: { color: colWhite }, line: { color: 'E2E8F0', width: 1 } });
+                    s4.addText(item.year, { x: xOffset + 0.2, y: 2.3, w: 2.3, h: 0.4, fontSize: 20, bold: true, color: colTeal, fontFace: fTitle });
+                    s4.addText(item.title, { x: xOffset + 0.2, y: 2.8, w: 2.3, h: 0.4, fontSize: 14, bold: true, color: colDark, fontFace: fTitle });
+                    s4.addText(item.desc, { x: xOffset + 0.2, y: 3.3, w: 2.3, h: 2.3, fontSize: 11, color: '64748B', fontFace: fBody });
+                });
+
+                // SLIDE 5: What is AC
+                let s5 = pptx.addSlide();
+                s5.background = { color: colBg };
+                s5.addText("DEEP DIVE", { x: 0.8, y: 0.6, w: 10, h: 0.3, fontSize: 11, bold: true, color: colTeal, fontFace: fTitle });
+                s5.addText("What is Alternating Current (AC)?", { x: 0.8, y: 1.0, w: 10, h: 0.6, fontSize: 30, bold: true, color: colDark, fontFace: fTitle });
+                s5.addText("Alternating Current (AC) is electrical energy that behaves like waves in the ocean. Rather than traveling in a straight line, the electrical charges (electrons) constantly reverse their direction, moving backward and forward in rapid cycles.", { x: 0.8, y: 1.8, w: 5.5, h: 2.5, fontSize: 14, color: '475569', fontFace: fBody });
+                s5.addText("Standard utility grids in the Philippines are configured to 220V voltage rating and a frequency of 60Hz (60 waves per second).", { x: 0.8, y: 4.5, w: 5.5, h: 2.0, fontSize: 14, bold: true, color: colTeal, fontFace: fBody });
+
+                s5.addShape(pptx.ShapeType.rect, { x: 6.8, y: 1.8, w: 5.2, h: 4.5, fill: { color: colWhite }, line: { color: 'CBD5E1', width: 1 } });
+                s5.addText("AC Waveform (Sine Wave)", { x: 7.2, y: 2.1, w: 4.4, h: 0.4, fontSize: 16, bold: true, color: colDark, fontFace: fTitle });
+                s5.addText("Unlike batteries, generator-mains current switches back and forth repeatedly, allowing transformers to change voltages cleanly.", { x: 7.2, y: 2.7, w: 4.4, h: 3.2, fontSize: 13, color: '64748B', fontFace: fBody });
+
+                // SLIDE 6: What is DC
+                let s6 = pptx.addSlide();
+                s6.background = { color: colBg };
+                s6.addText("DEEP DIVE", { x: 0.8, y: 0.6, w: 10, h: 0.3, fontSize: 11, bold: true, color: colSage, fontFace: fTitle });
+                s6.addText("What is Direct Current (DC)?", { x: 0.8, y: 1.0, w: 10, h: 0.6, fontSize: 30, bold: true, color: colDark, fontFace: fTitle });
+                s6.addText("Direct Current (DC) behaves like a steady river, flowing in exactly one constant direction. Instead of alternating back and forth, the electrical charges travel from the negative terminal to the positive terminal along a perfectly stable path.", { x: 0.8, y: 1.8, w: 5.5, h: 2.5, fontSize: 14, color: '475569', fontFace: fBody });
+                s6.addText("This smooth, low-voltage current is absolutely critical for digital computers, smartphone screens, and microchips. Chemical batteries and solar panels always generate static DC.", { x: 0.8, y: 4.5, w: 5.5, h: 2.0, fontSize: 14, bold: true, color: colSage, fontFace: fBody });
+
+                s6.addShape(pptx.ShapeType.rect, { x: 6.8, y: 1.8, w: 5.2, h: 4.5, fill: { color: colWhite }, line: { color: 'CBD5E1', width: 1 } });
+                s6.addText("DC Flatline Flow", { x: 7.2, y: 2.1, w: 4.4, h: 0.4, fontSize: 16, bold: true, color: colDark, fontFace: fTitle });
+                s6.addText("DC voltage remains flat and unvarying over time. This makes it perfect for processors that need reference signals to count digital ones and zeros.", { x: 7.2, y: 2.7, w: 4.4, h: 3.2, fontSize: 13, color: '64748B', fontFace: fBody });
+
+                // SLIDE 7: AC vs DC Comparison
+                let s7 = pptx.addSlide();
+                s7.background = { color: colBg };
+                s7.addText("COMPARISON", { x: 0.8, y: 0.6, w: 10, h: 0.3, fontSize: 11, bold: true, color: colTeal, fontFace: fTitle });
+                s7.addText("Direct Side-by-Side Comparison", { x: 0.8, y: 1.0, w: 10, h: 0.6, fontSize: 30, bold: true, color: colDark, fontFace: fTitle });
+                
+                s7.addShape(pptx.ShapeType.rect, { x: 0.8, y: 1.8, w: 5.4, h: 4.5, fill: { color: colWhite }, line: { color: colTeal, width: 2 } });
+                s7.addText("Alternating Current (AC)", { x: 1.1, y: 2.1, w: 4.8, h: 0.4, fontSize: 18, bold: true, color: colTeal, fontFace: fTitle });
+                s7.addText("- Flow alternates back & forth continuously.\n- Travels extreme distances with minimal loss.\n- Standard outlet source for general appliances.\n- Cannot be stored in traditional batteries.", { x: 1.1, y: 2.7, w: 4.8, h: 3.2, fontSize: 13, color: '475569', fontFace: fBody });
+
+                s7.addShape(pptx.ShapeType.rect, { x: 6.6, y: 1.8, w: 5.4, h: 4.5, fill: { color: colWhite }, line: { color: colSage, width: 2 } });
+                s7.addText("Direct Current (DC)", { x: 6.9, y: 2.1, w: 4.8, h: 0.4, fontSize: 18, bold: true, color: colSage, fontFace: fTitle });
+                s7.addText("- Flow moves in only one constant direction.\n- Loses strength rapidly over long distances.\n- Standard source for phones, chips & batteries.\n- Storable inside chemical battery cells.", { x: 6.9, y: 2.7, w: 4.8, h: 3.2, fontSize: 13, color: '475569', fontFace: fBody });
+
+                // SLIDE 8: Why Do We Need Both
+                let s8 = pptx.addSlide();
+                s8.background = { color: colBg };
+                s8.addText("EVERYDAY ENGINEERING", { x: 0.8, y: 0.6, w: 10, h: 0.3, fontSize: 11, bold: true, color: colTeal, fontFace: fTitle });
+                s8.addText("Why Do We Need Both Systems?", { x: 0.8, y: 1.0, w: 10, h: 0.6, fontSize: 30, bold: true, color: colDark, fontFace: fTitle });
+                s8.addText("Neither standard is 'better'. They operate in partnership. Raw utility lines carry AC across cities, which wall outlets supply directly to homes. However, portable smart devices rely on adapters (charger bricks) to step down raw voltage and convert (rectify) wave-like AC into flat 5V Direct Current.", { x: 0.8, y: 1.8, w: 11.2, h: 1.5, fontSize: 14, color: '475569', fontFace: fBody });
+
+                // Flow boxes
+                s8.addShape(pptx.ShapeType.rect, { x: 0.8, y: 3.8, w: 3.4, h: 2.5, fill: { color: colWhite }, line: { color: 'E2E8F0', width: 1 } });
+                s8.addText("1. Wall Socket (AC)", { x: 1.0, y: 4.1, w: 3.0, h: 0.4, fontSize: 14, bold: true, color: colTeal, fontFace: fTitle });
+                s8.addText("Supplies standard high-voltage 220V Alternating Current.", { x: 1.0, y: 4.6, w: 3.0, h: 1.5, fontSize: 11, color: '64748B', fontFace: fBody });
+
+                s8.addShape(pptx.ShapeType.rect, { x: 4.7, y: 3.8, w: 3.4, h: 2.5, fill: { color: colWhite }, line: { color: 'E2E8F0', width: 1 } });
+                s8.addText("2. Charger Brick", { x: 4.9, y: 4.1, w: 3.0, h: 0.4, fontSize: 14, bold: true, color: colAmber, fontFace: fTitle });
+                s8.addText("Steps down voltage and rectifies current from wave to flat.", { x: 4.9, y: 4.6, w: 3.0, h: 1.5, fontSize: 11, color: '64748B', fontFace: fBody });
+
+                s8.addShape(pptx.ShapeType.rect, { x: 8.6, y: 3.8, w: 3.4, h: 2.5, fill: { color: colWhite }, line: { color: 'E2E8F0', width: 1 } });
+                s8.addText("3. Phone Battery (DC)", { x: 8.8, y: 4.1, w: 3.0, h: 0.4, fontSize: 14, bold: true, color: colSage, fontFace: fTitle });
+                s8.addText("Receives stable 5V DC to safely replenish chemical cells.", { x: 8.8, y: 4.6, w: 3.0, h: 1.5, fontSize: 11, color: '64748B', fontFace: fBody });
+
+                // SLIDE 9: Examples in Filipino Homes
+                let s9 = pptx.addSlide();
+                s9.background = { color: colBg };
+                s9.addText("LOCAL APPLICATION", { x: 0.8, y: 0.6, w: 10, h: 0.3, fontSize: 11, bold: true, color: colTeal, fontFace: fTitle });
+                s9.addText("Everyday Examples in Filipino Homes", { x: 0.8, y: 1.0, w: 10, h: 0.6, fontSize: 30, bold: true, color: colDark, fontFace: fTitle });
+                
+                s9.addShape(pptx.ShapeType.rect, { x: 0.8, y: 1.8, w: 5.4, h: 4.5, fill: { color: colWhite }, line: { color: 'E2E8F0', width: 1 } });
+                s9.addText("AC Powered (Plugged Directly)", { x: 1.1, y: 2.1, w: 4.8, h: 0.4, fontSize: 16, bold: true, color: colTeal, fontFace: fTitle });
+                s9.addText("- Electric Standing Fans\n- Refrigerators / Aircon Compressors\n- Standard Rice Cookers & Ovens\n- Desktop Living Room Televisions", { x: 1.1, y: 2.7, w: 4.8, h: 3.2, fontSize: 14, color: '475569', fontFace: fBody });
+
+                s9.addShape(pptx.ShapeType.rect, { x: 6.6, y: 1.8, w: 5.4, h: 4.5, fill: { color: colWhite }, line: { color: 'E2E8F0', width: 1 } });
+                s9.addText("DC Powered (Battery/Adaptor)", { x: 6.9, y: 2.1, w: 4.8, h: 0.4, fontSize: 16, bold: true, color: colSage, fontFace: fTitle });
+                s9.addText("- Smartphones & Tablet Screens\n- Portable Laptops & Power Banks\n- Rechargeable Emergency Lanterns\n- Backyard Solar Pathway Lights", { x: 6.9, y: 2.7, w: 4.8, h: 3.2, fontSize: 14, color: '475569', fontFace: fBody });
+
+                // SLIDE 10: Solar Energy
+                let s10 = pptx.addSlide();
+                s10.background = { color: colBg };
+                s10.addText("SUSTAINABLE TECHNOLOGY", { x: 0.8, y: 0.6, w: 10, h: 0.3, fontSize: 11, bold: true, color: colTeal, fontFace: fTitle });
+                s10.addText("Solar Power: DC to AC Transition", { x: 0.8, y: 1.0, w: 10, h: 0.6, fontSize: 30, bold: true, color: colDark, fontFace: fTitle });
+                s10.addText("In off-grid provinces and remote barangays across the Philippines, solar energy has become a lifesaver. However, solar panels generate electricity in a different format than what home appliances require.\n\nWhen sunlight strikes the silicon surfaces of rooftop solar panels, the raw electricity generated is Direct Current (DC). To convert this power so you can safely run a standard AC stand fan or television, you must wire the system through an electronic box called a Power Inverter.", { x: 0.8, y: 1.8, w: 5.5, h: 4.5, fontSize: 13, color: '475569', fontFace: fBody });
+
+                s10.addShape(pptx.ShapeType.rect, { x: 6.8, y: 1.8, w: 5.2, h: 4.5, fill: { color: 'ECFDF5' }, line: { color: 'A7F3D0', width: 1 } });
+                s10.addText("Inverter Process Flow", { x: 7.2, y: 2.1, w: 4.4, h: 0.4, fontSize: 16, bold: true, color: '065F46', fontFace: fTitle });
+                s10.addText("1. Rooftop Solar Panel: Generates DC\n\n2. Power Inverter Unit: Transforms the flat DC flow into a wave form\n\n3. Household Mains: Yields clean 220V AC grid power for general fans and lights.", { x: 7.2, y: 2.7, w: 4.4, h: 3.2, fontSize: 12, color: '047857', fontFace: fBody });
+
+                // SLIDE 11: Brownouts & Emergency Power
+                let s11 = pptx.addSlide();
+                s11.background = { color: colBg };
+                s11.addText("DISASTER SAFETY", { x: 0.8, y: 0.6, w: 10, h: 0.3, fontSize: 11, bold: true, color: colTeal, fontFace: fTitle });
+                s11.addText("Typhoon Blackouts & Disaster Prep", { x: 0.8, y: 1.0, w: 10, h: 0.6, fontSize: 30, bold: true, color: colDark, fontFace: fTitle });
+                s11.addText("Because the Philippines experiences multiple heavy typhoons every year, power grids are regularly shut down by electric cooperatives for safety. During long outages (brownouts), knowing how AC and DC power work is incredibly useful.", { x: 0.8, y: 1.8, w: 5.5, h: 4.5, fontSize: 14, color: '475569', fontFace: fBody });
+
+                s11.addShape(pptx.ShapeType.rect, { x: 6.8, y: 1.8, w: 5.2, h: 4.5, fill: colWhite, line: { color: 'CBD5E1', width: 1 } });
+                s11.addText("Typhoon Preparedness Kit", { x: 7.2, y: 2.1, w: 4.4, h: 0.4, fontSize: 16, bold: true, color: colDark, fontFace: fTitle });
+                s11.addText("- AC Generators: Localized motor alternators producing backup mains.\n- DC Power Banks: Portable chemical tanks for securing phone links.\n- Solar LED Lamps: Capturing solar energy as DC for nocturnal illumination.\n- AA Transistor Radios: Operating on dry cell DC for crucial news updates.", { x: 7.2, y: 2.7, w: 4.4, h: 3.2, fontSize: 12, color: '475569', fontFace: fBody });
+
+                // SLIDE 12: Electrical Safety
+                let s12 = pptx.addSlide();
+                s12.background = { color: colBg };
+                s12.addText("WARNING PRINCIPLES", { x: 0.8, y: 0.6, w: 10, h: 0.3, fontSize: 11, bold: true, color: 'E11D48', fontFace: fTitle });
+                s12.addText("Electrical Safety in the Workshop", { x: 0.8, y: 1.0, w: 10, h: 0.6, fontSize: 30, bold: true, color: colDark, fontFace: fTitle });
+                s12.addText("Safety is the first rule of electrical work. Electric current from both alternating power lines and massive batteries can cause severe injury. Never underestimate the danger of a circuit, regardless of its voltage rating.", { x: 0.8, y: 1.8, w: 11.2, h: 1.2, fontSize: 14, color: '475569', fontFace: fBody });
+
+                const safetyRules = [
+                    { title: "Avoid Wet Hands", desc: "Water lowers body skin resistance, inviting instant grid shocks." },
+                    { title: "Check Cords", desc: "Always inspect insulated wire casings for hazardous split copper." },
+                    { title: "Rigid Gripping", desc: "Pull appliances by the rigid plastic plugs, never tug loose cables." },
+                    { title: "Expert Care", desc: "Consult licensed technicians for complex, heavy grid maintenance." }
+                ];
+                safetyRules.forEach((rule, idx) => {
+                    let xOffset = 0.8 + (idx * 2.9);
+                    s12.addShape(pptx.ShapeType.rect, { x: xOffset, y: 3.2, w: 2.7, h: 2.8, fill: { color: colWhite }, line: { color: 'FECDD3', width: 1 } });
+                    s12.addText(rule.title, { x: xOffset + 0.2, y: 3.5, w: 2.3, h: 0.4, fontSize: 14, bold: true, color: 'E11D48', fontFace: fTitle });
+                    s12.addText(rule.desc, { x: xOffset + 0.2, y: 4.0, w: 2.3, h: 1.8, fontSize: 11, color: '475569', fontFace: fBody });
+                });
+
+                // SLIDE 13: Activity
+                let s13 = pptx.addSlide();
+                s13.background = { color: colBg };
+                s13.addText("PRACTICE & LEARN", { x: 0.8, y: 0.6, w: 10, h: 0.3, fontSize: 11, bold: true, color: colSage, fontFace: fTitle });
+                s13.addText("Activity: Observe and Identify", { x: 0.8, y: 1.0, w: 10, h: 0.6, fontSize: 30, bold: true, color: colDark, fontFace: fTitle });
+                s13.addText("Evaluate each object below and assign whether it belongs to an Alternating Current mains grid, or Direct Current battery cells:", { x: 0.8, y: 1.8, w: 11.2, h: 1.0, fontSize: 14, color: '475569', fontFace: fBody });
+
+                const itemsList = [
+                    { name: "Rice Cooker", type: "AC (220V Outlet)" },
+                    { name: "Mobile Phone", type: "DC (5V Battery)" },
+                    { name: "Flashlight", type: "DC (AA Cells)" },
+                    { name: "Power Bank", type: "DC (USB Storage)" },
+                    { name: "Solar Panel", type: "DC (PV Energy)" },
+                    { name: "Electric Fan", type: "AC (Standard Grid)" }
+                ];
+                itemsList.forEach((item, idx) => {
+                    let colIdx = idx % 3;
+                    let rowIdx = Math.floor(idx / 3);
+                    let xOffset = 0.8 + (colIdx * 3.9);
+                    let yOffset = 2.8 + (rowIdx * 1.7);
+                    
+                    s13.addShape(pptx.ShapeType.rect, { x: xOffset, y: yOffset, w: 3.6, h: 1.3, fill: colWhite, line: { color: 'CBD5E1', width: 1 } });
+                    s13.addText(item.name, { x: xOffset + 0.2, y: yOffset + 0.2, w: 3.2, h: 0.3, fontSize: 15, bold: true, color: colDark, fontFace: fTitle });
+                    s13.addText(item.type, { x: xOffset + 0.2, y: yOffset + 0.6, w: 3.2, h: 0.3, fontSize: 12, bold: true, color: colTeal, fontFace: fBody });
+                });
+
+                // SLIDE 14: Classroom Scenarios
+                let s14 = pptx.addSlide();
+                s14.background = { color: colBg };
+                s14.addText("SCENARIO ANALYSIS", { x: 0.8, y: 0.6, w: 10, h: 0.3, fontSize: 11, bold: true, color: colTeal, fontFace: fTitle });
+                s14.addText("Practical Classroom Situations", { x: 0.8, y: 1.0, w: 10, h: 0.6, fontSize: 30, bold: true, color: colDark, fontFace: fTitle });
+                
+                s14.addShape(pptx.ShapeType.rect, { x: 0.8, y: 1.8, w: 5.4, h: 4.5, fill: colWhite, line: { color: 'E2E8F0', width: 1 } });
+                s14.addText("Situation A: Laptop Heat", { x: 1.1, y: 2.1, w: 4.8, h: 0.4, fontSize: 16, bold: true, color: colTeal, fontFace: fTitle });
+                s14.addText("Laptop charger bricks warm up because converting high-voltage Alternating waves to low-voltage Direct flatlines generates minor friction. Energy loss through transformer and rectifier elements releases safe ambient heat.", { x: 1.1, y: 2.7, w: 4.8, h: 3.2, fontSize: 13, color: '475569', fontFace: fBody });
+
+                s14.addShape(pptx.ShapeType.rect, { x: 6.6, y: 1.8, w: 5.4, h: 4.5, fill: colWhite, line: { color: 'E2E8F0', width: 1 } });
+                s14.addText("Situation B: Barangay Hall", { x: 6.9, y: 2.1, w: 4.8, h: 0.4, fontSize: 16, bold: true, color: colSage, fontFace: fTitle });
+                s14.addText("An off-grid village gathers raw DC current through rooftops panels. Before running normal fans and refrigerators, this static charge travels through power inverters which bend the flatline into household alternating waves.", { x: 6.9, y: 2.7, w: 4.8, h: 3.2, fontSize: 13, color: '475569', fontFace: fBody });
+
+                // SLIDE 15: Think Pair Share
+                let s15 = pptx.addSlide();
+                s15.background = { color: colBg };
+                s15.addText("COLLABORATION", { x: 0.8, y: 0.6, w: 10, h: 0.3, fontSize: 11, bold: true, color: colTeal, fontFace: fTitle });
+                s15.addText("Think-Pair-Share Activities", { x: 0.8, y: 1.0, w: 10, h: 0.6, fontSize: 30, bold: true, color: colDark, fontFace: fTitle });
+                
+                s15.addShape(pptx.ShapeType.rect, { x: 0.8, y: 1.8, w: 3.5, h: 4.5, fill: colWhite, line: { color: 'E2E8F0', width: 1 } });
+                s15.addText("Question 1", { x: 1.0, y: 2.1, w: 3.1, h: 0.4, fontSize: 16, bold: true, color: colTeal, fontFace: fTitle });
+                s15.addText("What would happen to your phone if you wired its charger line straight to a 220V outlet with no adapter block?", { x: 1.0, y: 2.7, w: 3.1, h: 3.2, fontSize: 12, color: '475569', fontFace: fBody });
+
+                s15.addShape(pptx.ShapeType.rect, { x: 4.7, y: 1.8, w: 3.5, h: 4.5, fill: colWhite, line: { color: 'E2E8F0', width: 1 } });
+                s15.addText("Question 2", { x: 4.9, y: 2.1, w: 3.1, h: 0.4, fontSize: 16, bold: true, color: colSage, fontFace: fTitle });
+                s15.addText("Which is safer for outdoor repairs during damp conditions: a rechargeable hand drill (DC) or a corded model (AC)? Why?", { x: 4.9, y: 2.7, w: 3.1, h: 3.2, fontSize: 12, color: '475569', fontFace: fBody });
+
+                s15.addShape(pptx.ShapeType.rect, { x: 8.6, y: 1.8, w: 3.5, h: 4.5, fill: colWhite, line: { color: 'E2E8F0', width: 1 } });
+                s15.addText("Question 3", { x: 8.8, y: 2.1, w: 3.1, h: 0.4, fontSize: 16, bold: true, color: colAmber, fontFace: fTitle });
+                s15.addText("Why are batteries strictly limited to Direct Current? Why is storing an alternating sine wave chemically impossible?", { x: 8.8, y: 2.7, w: 3.1, h: 3.2, fontSize: 12, color: '475569', fontFace: fBody });
+
+                // SLIDE 16: Emergency Planning
+                let s16 = pptx.addSlide();
+                s16.background = { color: colBg };
+                s16.addText("COMMUNITY PLANNING", { x: 0.8, y: 0.6, w: 10, h: 0.3, fontSize: 11, bold: true, color: colTeal, fontFace: fTitle });
+                s16.addText("Emergency Power Checklist", { x: 0.8, y: 1.0, w: 10, h: 0.6, fontSize: 30, bold: true, color: colDark, fontFace: fTitle });
+                s16.addText("Create a household safety plan before severe storms disrupt standard electricity systems across your city:", { x: 0.8, y: 1.8, w: 11.2, h: 1.0, fontSize: 14, color: '475569', fontFace: fBody });
+
+                s16.addShape(pptx.ShapeType.rect, { x: 0.8, y: 2.6, w: 11.2, h: 3.7, fill: colWhite, line: { color: 'CBD5E1', width: 1 } });
+                s16.addText("- Prepare multiple fully loaded DC power banks for continuous communication.\n- Stock fresh alkaline dry-cell batteries to operate basic transistor storm radios.\n- Store solar lanterns in secure spots that can gather raw daytime DC energy.\n- Teach family members where safety breaker boxes are to block surges when AC power returns.", { x: 1.2, y: 3.0, w: 10.4, h: 3.0, fontSize: 14, color: '475569', fontFace: fBody });
+
+                // SLIDE 17: Interactive Quiz Placeholder
+                let s17 = pptx.addSlide();
+                s17.background = { color: colBg };
+                s17.addText("KNOWLEDGE CHECK", { x: 0.8, y: 0.6, w: 10, h: 0.3, fontSize: 11, bold: true, color: colAmber, fontFace: fTitle });
+                s17.addText("Interactive Review Assessment", { x: 0.8, y: 1.0, w: 10, h: 0.6, fontSize: 30, bold: true, color: colDark, fontFace: fTitle });
+                s17.addText("Run this slide in the original browser presentation app to test students using the fully clickable interactive game questions! It records and logs immediate scoring and corrective tips automatically.", { x: 0.8, y: 1.8, w: 11.2, h: 2.0, fontSize: 16, color: '475569', fontFace: fBody });
+                s17.addShape(pptx.ShapeType.rect, { x: 0.8, y: 3.8, w: 11.2, h: 2.5, fill: 'FFFBEB', line: { color: 'FDE68A', width: 1 } });
+                s17.addText("Teacher Note: Browser-interactive features (like clicks & state-changes) aren't supported inside Microsoft PowerPoint files natively. Use the HTML page for live assessments, and PowerPoint files for delivering standard structural lecture notes.", { x: 1.2, y: 4.1, w: 10.4, h: 2.0, fontSize: 13, bold: true, color: 'B45309', fontFace: fBody });
+
+                // SLIDE 18: The Big Idea
+                let s18 = pptx.addSlide();
+                s18.background = { color: colBg };
+                s18.addText("SUMMARY", { x: 0.8, y: 0.6, w: 10, h: 0.3, fontSize: 11, bold: true, color: colTeal, fontFace: fTitle });
+                s18.addText("The Big Idea", { x: 0.8, y: 1.0, w: 10, h: 0.6, fontSize: 30, bold: true, color: colDark, fontFace: fTitle });
+                
+                s18.addShape(pptx.ShapeType.rect, { x: 0.8, y: 1.8, w: 11.2, h: 4.5, fill: { color: colTeal } });
+                s18.addText("Electricity is a Collaborative System", { x: 1.2, y: 2.2, w: 10.4, h: 0.5, fontSize: 24, bold: true, color: colWhite, fontFace: fTitle });
+                s18.addText("The fundamental lesson of modern electricity is that we do not have to choose between Alternating Current and Direct Current. They are not competing technologies anymore; instead, they operate together to power our entire digital world.\n\nBy understanding their properties—the high-voltage power transmission of AC and the stable, reliable energy storage of DC—we can design safer home systems, support eco-friendly solar grids, and protect our households during disaster situations.", { x: 1.2, y: 2.9, w: 10.4, h: 3.0, fontSize: 15, color: 'E0F2FE', fontFace: fBody });
+
+                // SLIDE 19: Tesla Quote
+                let s19 = pptx.addSlide();
+                s19.background = { color: colBg };
+                s19.addText("INSPIRATIONAL QUOTE", { x: 0.8, y: 0.6, w: 10, h: 0.3, fontSize: 11, bold: true, color: '64748B', fontFace: fTitle });
+                s19.addText("Historical Quote Reflection", { x: 0.8, y: 1.0, w: 10, h: 0.6, fontSize: 30, bold: true, color: colDark, fontFace: fTitle });
+                
+                s19.addText("“I don't care that they stole my idea, I care that they don't have any of their own.”", { x: 1.5, y: 2.4, w: 10.0, h: 2.0, fontSize: 30, italic: true, bold: true, color: colDark, fontFace: fTitle, align: 'center' });
+                s19.addText("— NIKOLA TESLA", { x: 1.5, y: 4.6, w: 10.0, h: 0.5, fontSize: 16, bold: true, color: colTeal, fontFace: fTitle, align: 'center' });
+
+                // Write and trigger browser file save
+                pptx.writeFile({ fileName: "AC_DC_Concepts_Grade8_TLE_SlideDeck.pptx" });
+                showNotification("PowerPoint Presentation Downloaded Successfully! You can now import this file directly into Google Slides.", true);
+                toggleExportModal(false);
+
+            } catch (err) {
+                console.error(err);
+                showNotification("Failed to generate PowerPoint file automatically. Please try again or use PDF export.", false);
+            }
+        }
+    </script>
+</body>
+</html>
